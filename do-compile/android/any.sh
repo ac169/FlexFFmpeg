@@ -69,6 +69,13 @@ function do_compile() {
     ./$LIB_NAME.sh
 }
 
+function install_depends() {
+    if ! command -v "$1" >/dev/null 2>&1; then
+        echo "Missing required build tool: $1"
+        exit 1
+    fi
+}
+
 function resolve_dep() {
     echo "[*] check depends bins: ${LIB_DEPENDS_BIN}"
     for b in ${LIB_DEPENDS_BIN}; do

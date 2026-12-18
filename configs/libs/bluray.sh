@@ -24,14 +24,13 @@
 
 export LIB_NAME='bluray'
 export LIPO_LIBS="libbluray"
-# export LIB_DEPENDS_BIN="autoconf automake libtool pkg-config"
-export LIB_DEPENDS_BIN="meson ninja pkg-config"
+export LIB_DEPENDS_BIN="autoconf automake libtool pkg-config"
 export GIT_LOCAL_REPO=extra/bluray
-export GIT_COMMIT=1.5.0
+export GIT_COMMIT=1.3.4
 export GIT_WITH_SUBMODULE=1
 export REPO_DIR=bluray
-export GIT_REPO_VERSION=1.5.0
-export PATCH_DIR=../../patches/bluray-1.5.0
+export GIT_REPO_VERSION=1.3.4
+export PATCH_DIR=../../patches/bluray
 
 # you can export GIT_BLURAY_UPSTREAM=git@xx:yy/libbluray.git use your mirror
 if [[ "$GIT_BLURAY_UPSTREAM" != "" ]] ;then
@@ -41,8 +40,8 @@ else
 fi
 
 # pre compiled
-export PRE_COMPILE_TAG_TVOS=bluray-1.5.0-260827104804
-export PRE_COMPILE_TAG_MACOS=bluray-1.5.0-260827104804
-export PRE_COMPILE_TAG_IOS=bluray-1.5.0-260827104804
-export PRE_COMPILE_TAG_ANDROID=bluray-1.5.0-260827104804
-export PRE_COMPILE_TAG_OHOS=bluray-1.5.0-261031224911
+export PRE_COMPILE_TAG=bluray-1.3.4-250226080029
+export PRE_COMPILE_TAG_TVOS=bluray-1.3.4-250226212622
+export PRE_COMPILE_TAG_MACOS=bluray-1.3.4-250226210447
+export PRE_COMPILE_TAG_IOS=bluray-1.3.4-250226175920
+export PRE_COMPILE_TAG_ANDROID=bluray-1.3.4-250310112732

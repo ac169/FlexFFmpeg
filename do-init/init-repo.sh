@@ -111,6 +111,12 @@ apply_patch_smart() {
 
 function apply_patches() {
 
+    local p_tag=$(basename "$PATCH_DIR")
+    if [[ "$p_tag" != *"$LIB_NAME"* && "$p_tag" != *"$REPO_DIR"* ]]; then
+        echo "Skip mismatched patch [$p_tag] for [$REPO_DIR]"
+        return
+    fi
+
     if [[ -z "$PATCH_DIR" ]]; then
         echo "$REPO_DIR hasn't any patch"
         return
