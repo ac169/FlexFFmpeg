@@ -24,3 +24,4 @@ mac/make-openssl-pod/MROpenSSLPod
 ios/make-ffmpeg-pod/MRFFmpegPod-iOS-*.zip
 ios/make-ffmpeg-pod/Example/MRFFmpegPod.xcworkspace/xcuserdata
 mac/make-openssl-pod/MROpenSSLPod-macOS-*.zip
+*.log
