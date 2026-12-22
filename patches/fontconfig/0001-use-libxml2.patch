@@ -1,0 +1,43 @@
+From f37f9e7d56bde69db2598af12c8ee48e9c11764a Mon Sep 17 00:00:00 2001
+From: dev <dev@acbot.com>
+Date: Tue, 22 Dec 2026 11:41:33 +0800
+Subject: [PATCH] build: use libxml2 instead of expat
+
+---
+ meson.build | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
+
+diff --git a/meson.build b/meson.build
+index 08d9532..ad385cd 100644
+--- a/meson.build
++++ b/meson.build
+@@ -33,14 +33,8 @@ if not freetype_dep.found()
+     fallback: ['freetype2', 'freetype_dep'], default_options: 'werror=false')
+ endif
+ 
+-# Linking expat should not be so difficult... see: https://github.com/mesonbuild/meson/issues/10516
+-expat_dep = dependency('expat', required: false)
+-if not expat_dep.found()
+-  expat_dep = cc.find_library('expat', required : false)
+-  if not expat_dep.found()
+-    expat_dep = dependency('expat', method: 'system', fallback: ['expat', 'expat_dep'])
+-  endif
+-endif
++# Linking libxml
++xml2_dep = dependency('libxml-2.0', method: 'pkg-config', required: false)
+ 
+ i18n = import('i18n')
+ pkgmod = import('pkgconfig')
+@@ -116,7 +110,8 @@ add_project_arguments('-DHAVE_CONFIG_H', language: 'c')
+ c_args = []
+ 
+ conf = configuration_data()
+-deps = [freetype_dep, expat_dep]
++conf.set('ENABLE_LIBXML2', 1)
++deps = [freetype_dep, xml2_dep]
+ incbase = include_directories('.')
+ 
+ # We cannot try compiling against an internal dependency
+-- 
+2.43.0
+

@@ -24,6 +24,7 @@ export GIT_LOCAL_REPO=extra/fontconfig
 export GIT_COMMIT=2.15.0
 export REPO_DIR=fontconfig
 export GIT_REPO_VERSION=2.15.0
+export PATCH_DIR=../../patches/fontconfig
 
 # you can export GIT_FONTCONFIG_UPSTREAM=git@xx:yy/fontconfig.git use your mirror
 if [[ "$GIT_FONTCONFIG_UPSTREAM" != "" ]] ;then
