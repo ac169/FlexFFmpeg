@@ -5,7 +5,6 @@
 ![Static Badge](https://img.shields.io/badge/tvOS-12.0-blue)
 ![Static Badge](https://img.shields.io/badge/Android-4.4-blue)
 ![Static Badge](https://img.shields.io/badge/HarmonyOS-5.0-blue)
-![GitHub License](https://img.shields.io/github/license/debugly/MRFFToolChainBuildShell)
 
 **FlexMedia** is a multi-platform cross-compilation toolkit that builds FFmpeg (6.x8.x) and over 25 media dependencies (including `libass`, `dav1d`, `openssl`, `smb2`, `x264`, and `x265`) into static libraries and pre-built binaries for **FlexPlayer**.
 
