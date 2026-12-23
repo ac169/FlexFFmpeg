@@ -22,7 +22,7 @@ function main_usage()
 cat << EOF
 usage: ./main.sh [options]
 
-compile fsplayer using libs for iOS、macOS、tvOS、Android platform, such as ass、ffmpeg...
+compile flexplayer using libs for iOS、macOS、tvOS、Android platform, such as ass、ffmpeg...
 
 Commands:
    +help         Show help banner of specified command

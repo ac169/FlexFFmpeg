@@ -1,4 +1,4 @@
-## FlexMedia-Toolchain
+## FlexMedia
 
 ![Static Badge](https://img.shields.io/badge/iOS-12.0-blue)
 ![Static Badge](https://img.shields.io/badge/macOS-10.14-blue)
@@ -7,7 +7,7 @@
 ![Static Badge](https://img.shields.io/badge/HarmonyOS-5.0-blue)
 ![GitHub License](https://img.shields.io/github/license/debugly/MRFFToolChainBuildShell)
 
-**FlexMedia-Toolchain** is a multi-platform cross-compilation toolkit that builds FFmpeg (6.x8.x) and over 25 media dependencies (including `libass`, `dav1d`, `openssl`, `smb2`, `x264`, and `x265`) into static libraries and pre-built binaries for **FlexMediaPlayer**.
+**FlexMedia** is a multi-platform cross-compilation toolkit that builds FFmpeg (6.x8.x) and over 25 media dependencies (including `libass`, `dav1d`, `openssl`, `smb2`, `x264`, and `x265`) into static libraries and pre-built binaries for **FlexPlayer**.
 
 ### Origin & Enhancements
 

@@ -54,7 +54,7 @@ function correct_pc_file(){
         old_base=$(sed -n 's/^prefix=//p' "$pc")
         my_sed_i "s|$old_base|$base_dir|g" "$pc"
         
-        # 具有局限性，比如 includedir=/Users/matt/GitWorkspace/fsplayer/FFToolChain/build/product/ios/universal-simulator/bluray
+        # 具有局限性，比如 includedir=/Users/matt/GitWorkspace/flexplayer/flexffmpeg/build/product/ios/universal-simulator/bluray
         # my_sed_i "s|^prefix=.*|prefix=$base_dir|" "$pc"
         # my_sed_i "s|^exec_prefix=[^$].*|exec_prefix=$bin_dir|" $pc
         # my_sed_i "s|^libdir=[^$].*|libdir=$lib_dir|" "$pc"
