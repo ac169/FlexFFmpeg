@@ -93,20 +93,20 @@ if [[ -z "$plat" || -z "$maj" || -z "$min" ]]; then
     exec "$real_nasm" "$@"
 fi
 
-# 4. 版本守卫: nasm >= 2.16 才支持 build_version。低于则透传并提示一次。
+# 4. 版本守卫: nasm >= 3.0 才支持 build_version。低于则透传并提示一次。
 nasm_ver=$("$real_nasm" -v 2>/dev/null | sed -n 's/^NASM version \([0-9][0-9]*\)\.\([0-9][0-9]*\).*/\1 \2/p')
 nver_maj=$(echo "$nasm_ver" | awk '{print $1}')
 nver_min=$(echo "$nasm_ver" | awk '{print $2}')
 supports_bv=0
 if [[ -n "$nver_maj" ]]; then
-    if (( nver_maj > 2 )) || { (( nver_maj == 2 )) && (( nver_min >= 16 )); }; then
+    if (( nver_maj >= 3 )); then
         supports_bv=1
     fi
 fi
 
 if [[ "$supports_bv" != "1" ]]; then
     if [[ -z "$_NASM_WRAPPER_WARNED" ]]; then
-        echo "[nasm-macho-wrapper] warning: nasm ${nver_maj:-?}.${nver_min:-?} < 2.16, cannot emit LC_BUILD_VERSION; link warnings may persist. Consider: brew upgrade nasm" >&2
+        echo "[nasm-macho-wrapper] warning: nasm ${nver_maj:-?}.${nver_min:-?} < 3.0, cannot emit LC_BUILD_VERSION; link warnings may persist. Consider: brew upgrade nasm" >&2
         export _NASM_WRAPPER_WARNED=1
     fi
     exec "$real_nasm" "$@"

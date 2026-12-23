@@ -98,6 +98,8 @@ do_lipo_all() {
 
                 #fix prefix path
                 p="$uni_dir/$LIB_NAME"
+                uni_folder=$(basename "$uni_dir")
+                my_sed_i "s|${LIB_NAME}-${arch}|${uni_folder}/${LIB_NAME}|g" "$pc_dst_dir/"*.pc
                 escaped_p=$(echo $p | sed 's/\//\\\//g')
                 my_sed_i "s|^prefix=.*|prefix=$escaped_p|" "$pc_dst_dir/"*.pc
                 my_sed_i "s|^libdir=.*|libdir=$escaped_p/lib|" "$pc_dst_dir/"*.pc
