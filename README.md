@@ -10,7 +10,7 @@
 
 ### Origin & Enhancements
 
-- **Origin**: Derived from [debugly/MRFFToolChainBuildShell](https://github.com) under the **MIT License**, with appreciation to the original author for the cross-compilation architecture.
+- **Origin**: Derived from [debugly/MRFFToolChainBuildShell](https://github.com/debugly/MRFFToolChainBuildShell) under the **MIT License**, with appreciation to the original author for the cross-compilation architecture.
 - **Key Enhancements**:
     1. **Android 4.4 (API 19) Support**: Lowered the minimum Android NDK deployment target from API 21 to API 19 to support legacy set-top boxes and older Android TV devices.
     2. **Independent Binary Distribution**: Configured `MR_DOWNLOAD_BASEURL` support for self-hosted pre-built release packages decoupled from upstream repositories.

@@ -1,3 +1,4 @@
+```text
 Usage: configure [options]
 Options: [defaults in brackets after descriptions]
 
@@ -433,3 +434,4 @@ Developer options (useful when working on FFmpeg itself):
   --disable-large-tests    disable tests that use a large amount of memory
 
 NOTE: Object files are built at the place where configure is launched.
+```
