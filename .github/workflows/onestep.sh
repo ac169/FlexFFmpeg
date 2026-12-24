@@ -319,7 +319,7 @@ function publish()
         printf '\n## Changelog\n\n%s\n' "$changelog"
     } > "$combined_notes_file"
     rm -f "$DIST_DIR"/*.log
-if gh release view "$TAG" >/dev/null 2>&1; then
+    if gh release view "$TAG" >/dev/null 2>&1; then
         gh release upload "$TAG" $DIST_DIR/* --clobber
     else
         gh release create "$TAG" --target "$target_commit" -t "$TITLE" $DIST_DIR/* --notes-file "$combined_notes_file" "${release_args[@]}"
