@@ -35,9 +35,13 @@ export RELEASE_DATE=$(TZ=UTC-8 date +'%y%m%d%H%M%S')
 
 source ./configs/libs/${CONFIG_NAME}.sh
 export RELEASE_VERSION=$GIT_REPO_VERSION
-export TAG=${CONFIG_NAME}-${RELEASE_VERSION}-${RELEASE_DATE}
-
-export TITLE="${CONFIG_NAME}-${PLAT}-${RELEASE_VERSION}"
+if [[ -n "$5" ]]; then
+    export TAG="$5"
+    export TITLE="$5"
+else
+    export TAG=${CONFIG_NAME}-${RELEASE_VERSION}-${RELEASE_DATE}
+    export TITLE="${CONFIG_NAME}-${PLAT}-${RELEASE_VERSION}"
+fi
 
 ROOT_DIR=$PWD
 DIST_DIR=$ROOT_DIR/build/dist
@@ -315,7 +319,11 @@ function publish()
         printf '\n## Changelog\n\n%s\n' "$changelog"
     } > "$combined_notes_file"
     rm -f "$DIST_DIR"/*.log
-    gh release create "$TAG" --target "$target_commit" -t "$TITLE" $DIST_DIR/* --notes-file "$combined_notes_file" "${release_args[@]}"
+if gh release view "$TAG" >/dev/null 2>&1; then
+        gh release upload "$TAG" $DIST_DIR/* --clobber
+    else
+        gh release create "$TAG" --target "$target_commit" -t "$TITLE" $DIST_DIR/* --notes-file "$combined_notes_file" "${release_args[@]}"
+    fi
 }
 
 function main()
