@@ -55,7 +55,7 @@ case $LIB_NAME in
         esac
         for platform in "${platforms[@]}"; do
             if [[ $platform == ohos ]]; then
-                install_dependencies -l 'freetype harfbuzz fribidi unibreak fontconfig' -p "$platform"
+                install_dependencies -l 'freetype harfbuzz fribidi unibreak' -p "$platform"
             elif [[ $platform == android ]]; then
                 install_dependencies -l 'harfbuzz fribidi unibreak fontconfig' -p "$platform"
             else

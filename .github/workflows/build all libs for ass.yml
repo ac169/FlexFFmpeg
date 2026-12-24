@@ -80,7 +80,7 @@ jobs:
         github.event.inputs.platform == 'all' || 
         github.event.inputs.platform == 'android'
       with:
-        ndk-version: r27c
+        ndk-version: r25c
         add-to-path: true
         link-to-sdk: true
         local-cache: false
