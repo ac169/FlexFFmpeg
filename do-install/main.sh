@@ -48,13 +48,16 @@ function parse_lib_config() {
     # opus-1.3.1-231124151836
     # yuv-stable-eb6e7bb-250225223408
     export TAG=$vt
+
+    if [[ -n "$GIT_REPO_VERSION" ]]; then
+        export VER="$GIT_REPO_VERSION"
+    else
+        local prefix="${config_name}-"
+        local suffix=$(echo $TAG | awk -F - '{printf "-%s", $NF}')
+        local temp=${TAG#$prefix}
+        export VER=${temp%$suffix}
+    fi
     
-    local prefix="${config_name}-"
-    local suffix=$(echo $TAG | awk -F - '{printf "-%s", $NF}')
-    # 去掉前缀
-    local temp=${TAG#$prefix}
-    # 去掉后缀
-    export VER=${temp%$suffix}
     # 跟onestep.sh保持一致，库名字是配置文件名
     export LIB_NAME="$config_name"
 }
