@@ -3,17 +3,6 @@ on:
   #   branches: [master]
   workflow_dispatch:
     inputs:
-      os:
-        description: 'macos version'
-        required: false
-        type: choice
-        default: 'macos-26'
-        options:
-          - macos-13
-          - macos-14
-          - macos-15
-          - macos-26
-          - macos-26-intel
       platform:
         description: 'choose a platform for compile'
         required: false
@@ -90,7 +79,7 @@ name: build all libs
 jobs:
   build:
     name: compile all libs for ${{ inputs.platform }} then deploy
-    runs-on: ${{ inputs.os }}
+    runs-on: macos-13
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -217,12 +206,9 @@ jobs:
           "placebo"
           "ijkffmpeg"
           "fftutorial"
-          "ffmpeg4"
-          "ffmpeg5"
           "ffmpeg6"
           "ffmpeg7"
           "ffmpeg8"
-          "ffmpeg8-bin"
         )
 
         first=${{ inputs.first_library }}
