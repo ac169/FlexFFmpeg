@@ -3,6 +3,16 @@ on:
   #   branches: [master]
   workflow_dispatch:
     inputs:
+      os:
+        description: 'macos version'
+        required: false
+        type: choice
+        default: 'macos-15'
+        options:
+          - macos-13
+          - macos-14
+          - macos-15
+          - macos-26
       platform:
         description: 'choose a platform for compile'
         required: false
@@ -79,7 +89,7 @@ name: build all libs
 jobs:
   build:
     name: compile all libs for ${{ inputs.platform }} then deploy
-    runs-on: macos-15
+    runs-on: ${{ inputs.os }}
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
