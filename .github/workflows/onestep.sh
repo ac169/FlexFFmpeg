@@ -86,7 +86,7 @@ function generate_dependency_notes()
                 printf -- '- %s (%s is not configured)\n' "$dependency" "$key" >> "$RELEASE_NOTES_FILE"
                 continue
             fi
-            printf -- '- [%s](https://github.com/debugly/MRFFToolChainBuildShell/releases/tag/%s)\n' "$tag" "$tag" >> "$RELEASE_NOTES_FILE"
+            printf -- '- [%s](https://github.com/ac169/FlexFFmpeg/releases/tag/%s)\n' "$tag" "$tag" >> "$RELEASE_NOTES_FILE"
         done <<< "$records"
         if (( heading_written )); then
             printf '\n' >> "$RELEASE_NOTES_FILE"
@@ -289,10 +289,10 @@ function upgrade()
         ;;
     esac
 
-    git add $file
-    git commit -m "upgrade $CONFIG_NAME to $TAG for $PLAT by cd"
-    git pull --rebase
-    git push origin
+    # git add $file
+    # git commit -m "upgrade $CONFIG_NAME to $TAG for $PLAT by cd"
+    # git pull --rebase
+    # git push origin
 }
 
 function publish()
@@ -314,6 +314,7 @@ function publish()
         python3 .github/workflows/artifact-notes.py "$DIST_DIR" "$PLAT"
         printf '\n## Changelog\n\n%s\n' "$changelog"
     } > "$combined_notes_file"
+    rm -f "$DIST_DIR"/*.log
     gh release create "$TAG" --target "$target_commit" -t "$TITLE" $DIST_DIR/* --notes-file "$combined_notes_file" "${release_args[@]}"
 }
 
