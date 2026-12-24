@@ -90,6 +90,8 @@ jobs:
   build:
     name: compile all libs for ${{ inputs.platform }} then deploy
     runs-on: ${{ inputs.os }}
+    permissions:
+      contents: write
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -245,15 +247,10 @@ jobs:
           compile_lib "$lib"
         done
 
-        # 循环遍历所有库执行编译
-        for lib in "${libs[@]}"; do
-          compile_lib "$lib"
-        done
-
         # 全部编译完成后，将更新后的 PRE_COMPILE_TAG 统一提交回仓库（避免每个库 push 一次）
         if [[ "$Draft" == "false" ]]; then
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@https://github.com"
+          git config user.email "github-actions[bot]@github.com"
           git add configs/libs/*.sh
           git diff --cached --quiet || (git commit -m "build: update precompile tags to $BATCH_TAG" && git push)
         fi
