@@ -63,7 +63,6 @@ on:
           - shaderc
           - smb2
           - soundtouch
-          - uavs3d
           - x264
           - x265
           - unibreak

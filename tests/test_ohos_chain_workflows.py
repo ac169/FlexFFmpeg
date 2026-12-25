@@ -78,7 +78,7 @@ class FFmpeg8Chain(unittest.TestCase):
         result, calls = run_chain(FFMPEG8, 'ohos', 'openssl3')
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(built(calls),
-                         ['openssl3', 'opus', 'bluray', 'dav1d', 'uavs3d', 'smb2', 'soundtouch', 'ffmpeg8'])
+                         ['openssl3', 'opus', 'bluray', 'dav1d', 'smb2', 'soundtouch', 'ffmpeg8'])
         for skipped in ('dvdread', 'dvdnav', 'webp'):
             self.assertNotIn(skipped, built(calls))
 

@@ -39,7 +39,6 @@ on:
           - dvdnav
           - bluray
           - dav1d
-          - uavs3d
           - smb2
           - webp
           - ffmpeg8
@@ -184,7 +183,6 @@ jobs:
           "dvdnav"
           "bluray"
           "dav1d"
-          "uavs3d"
           "smb2"
           "webp"
           "ffmpeg8"

@@ -52,7 +52,6 @@ on:
           - dvdnav
           - bluray
           - dav1d
-          - uavs3d
           - x264
           - x265
           - smb2
@@ -130,11 +129,11 @@ jobs:
               all)
                 echo "compile fontconfig for android"
                 .github/workflows/install-dependencies.sh "$lib_name" android
-                .github/workflows/onestep.sh "$lib_name" android "$Draft" "$Verbose"
+                .github/workflows/onestep.sh "$lib_name" android "$Draft" "$Verbose" $BATCH_TAG
 
                 echo "compile fontconfig for ohos"
                 .github/workflows/install-dependencies.sh "$lib_name" ohos
-                .github/workflows/onestep.sh "$lib_name" ohos "$Draft" "$Verbose"
+                .github/workflows/onestep.sh "$lib_name" ohos "$Draft" "$Verbose" $BATCH_TAG
                 return
                 ;;
               android|ohos)
@@ -218,7 +217,6 @@ jobs:
           "dvdnav"
           "bluray"
           "dav1d"
-          "uavs3d"
           "x264"
           "x265"
           "smb2"

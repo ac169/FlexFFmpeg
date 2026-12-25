@@ -63,7 +63,7 @@ C_FLAGS="$MR_DEFAULT_CFLAGS"
 if [[ "$ENABLE_BIN" == "1" ]]; then
     EXTRA_LDFLAGS=
     # Dynamically query pkg-config to link all available third party static libraries
-    pkgs="libx264 libx265 libass libbluray dav1d dvdread dvdnav freetype2 fribidi harfbuzz openssl opus libsmb2 uavs3d libunibreak libxml-2.0 libwebp libwebpdecoder libwebpdemux"
+    pkgs="libx264 libx265 libass libbluray dav1d dvdread dvdnav freetype2 fribidi harfbuzz openssl opus libsmb2 libunibreak libxml-2.0 libwebp libwebpdecoder libwebpdemux"
     enabled_pkgs=""
     for pkg in $pkgs; do
         if pkg-config --exists "$pkg" 2>/dev/null; then
