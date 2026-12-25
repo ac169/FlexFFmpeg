@@ -31,15 +31,10 @@ jobs:
         run: |
           set -euo pipefail
 
-          if [[ "$SOURCE_TAG" == "$TARGET_TAG" ]]; then
-            echo "Source and target tags must be different."
-            exit 1
-          fi
-
           TMP_DIR=$(mktemp -d)
           trap 'rm -rf "$TMP_DIR"' EXIT
 
-          echo "Downloading assets from $SOURCE_TAG"
+          gh release view "$TARGET_TAG" --repo "$REPO" >/dev/null
 
           gh release download "$SOURCE_TAG" \
             --repo "$REPO" \
@@ -54,10 +49,24 @@ jobs:
             exit 0
           fi
 
-          echo "Uploading assets to $TARGET_TAG"
-
-          gh release upload "$TARGET_TAG" \
+          EXISTING=$(gh release view "$TARGET_TAG" \
             --repo "$REPO" \
-            "${FILES[@]}"
+            --json assets \
+            --jq '.assets[].name')
 
-          echo "All release assets copied successfully."
+          for FILE in "${FILES[@]}"; do
+            NAME=$(basename "$FILE")
+
+            if grep -Fxq "$NAME" <<< "$EXISTING"; then
+              echo "Skip existing asset: $NAME"
+              continue
+            fi
+
+            echo "Uploading: $NAME"
+
+            gh release upload "$TARGET_TAG" \
+              --repo "$REPO" \
+              "$FILE"
+          done
+
+          echo "Release assets copy completed."
