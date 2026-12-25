@@ -38,8 +38,13 @@ else
 fi
 
 # pre compiled
-export PRE_COMPILE_TAG_ANDROID=uavs3d-1.2.1-260824211246
-export PRE_COMPILE_TAG_TVOS=uavs3d-1.2.1-260824211246
-export PRE_COMPILE_TAG_MACOS=uavs3d-1.2.1-260824211246
-export PRE_COMPILE_TAG_IOS=uavs3d-1.2.1-260824211246
-export PRE_COMPILE_TAG_OHOS=uavs3d-1.2.1-261031225133
+# Precompiled release tag.
+# PRE_COMPILE_TAG: Default tag used by all platforms.
+# PRE_COMPILE_TAG_<PLATFORM>: Optional platform-specific override.
+# Platform-specific tags take precedence over the default tag.
+#
+# Example:
+# export PRE_COMPILE_TAG=20260827-1054
+# export PRE_COMPILE_TAG_IOS=2026103-1222
+
+export PRE_COMPILE_TAG=20261225-1450

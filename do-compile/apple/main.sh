@@ -26,7 +26,7 @@ function do_compile_a_lib()
 {
     local lib_config="$1"
     lib_config=$(make_absolute_path "$lib_config")
-    [[ ! -f "$lib_config" ]] && (echo "❌$lib_config config not exist, compile will stop."; exit 1;)
+    [[ ! -f "$lib_config" ]] && (echo "X$lib_config config not exist, compile will stop."; exit 1;)
 
     echo "===[$MR_CMD $lib]===================="
     source "$lib_config"

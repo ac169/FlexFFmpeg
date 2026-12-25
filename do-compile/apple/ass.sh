@@ -26,9 +26,9 @@ function check_lib()
     pkg-config --libs $lib --silence-errors >/dev/null || not_found=$?
 
     if [[ $not_found -eq 0 ]];then
-        echo "[✅] $lib : $(pkg-config --modversion $lib)" #, $(pkg-config --cflags $lib)
+        echo "[V] $lib : $(pkg-config --modversion $lib)" #, $(pkg-config --cflags $lib)
     else
-        echo "[❌] $lib not found!"
+        echo "[X] $lib not found!"
     fi
 }
 

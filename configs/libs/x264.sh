@@ -31,7 +31,13 @@ else
 fi
 
 # pre compiled
-export PRE_COMPILE_TAG_TVOS=x264-master-260824211608
-export PRE_COMPILE_TAG_MACOS=x264-master-261103110858
-export PRE_COMPILE_TAG_IOS=x264-master-260824211608
-export PRE_COMPILE_TAG_ANDROID=x264-master-260824211608
+# Precompiled release tag.
+# PRE_COMPILE_TAG: Default tag used by all platforms.
+# PRE_COMPILE_TAG_<PLATFORM>: Optional platform-specific override.
+# Platform-specific tags take precedence over the default tag.
+#
+# Example:
+# export PRE_COMPILE_TAG=20260827-1054
+# export PRE_COMPILE_TAG_IOS=2026103-1222
+
+export PRE_COMPILE_TAG=20261225-1450

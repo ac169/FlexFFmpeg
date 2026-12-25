@@ -50,7 +50,7 @@ function install_depends() {
     fi
 
     if command -v "$check_name" &> /dev/null; then
-        echo "[✅] ${name}: $(eval $check_name --version | head -n 1)"
+        echo "[V] ${name}: $(eval $check_name --version | head -n 1)"
         return 0
     else
         if [[ "$name" == "rustup" || "$name" == "cargo" ]]; then

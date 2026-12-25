@@ -26,7 +26,7 @@ cd "$THIS_DIR"
 # 循环编译所有的库
 for lib in $MR_VENDOR_LIBS
 do
-    [[ ! -f "$MR_SHELL_CONFIGS_DIR/libs/${lib}.sh" ]] && (echo "❌$lib config not exist,compile will stop.";exit 1;)
+    [[ ! -f "$MR_SHELL_CONFIGS_DIR/libs/${lib}.sh" ]] && (echo "X$lib config not exist,compile will stop.";exit 1;)
 
     echo "===[$MR_CMD $lib]===================="
     source "$MR_SHELL_CONFIGS_DIR/libs/${lib}.sh"

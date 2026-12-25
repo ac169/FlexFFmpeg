@@ -22,3 +22,13 @@ export LOCAL_SOURCE_DIR='../../sources/test'
 export REPO_DIR=test
 export GIT_COMMIT=local
 export GIT_REPO_VERSION=1.4
+
+# pre compiled
+# Precompiled release tag.
+# PRE_COMPILE_TAG: Default tag used by all platforms.
+# PRE_COMPILE_TAG_<PLATFORM>: Optional platform-specific override.
+# Platform-specific tags take precedence over the default tag.
+#
+# Example:
+# export PRE_COMPILE_TAG=20260827-1054
+# export PRE_COMPILE_TAG_IOS=2026103-1222

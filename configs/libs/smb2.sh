@@ -40,8 +40,13 @@ else
 fi
 
 # pre compiled
-export PRE_COMPILE_TAG_TVOS=smb2-6.2-260228143900
-export PRE_COMPILE_TAG_MACOS=smb2-6.2-260228143900
-export PRE_COMPILE_TAG_IOS=smb2-6.2-260228143900
-export PRE_COMPILE_TAG_ANDROID=smb2-6.2-261109110547
-export PRE_COMPILE_TAG_OHOS=smb2-6.2-261031225149
+# Precompiled release tag.
+# PRE_COMPILE_TAG: Default tag used by all platforms.
+# PRE_COMPILE_TAG_<PLATFORM>: Optional platform-specific override.
+# Platform-specific tags take precedence over the default tag.
+#
+# Example:
+# export PRE_COMPILE_TAG=20260827-1054
+# export PRE_COMPILE_TAG_IOS=2026103-1222
+
+export PRE_COMPILE_TAG=20261225-1450

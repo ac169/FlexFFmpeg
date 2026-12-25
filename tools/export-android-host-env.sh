@@ -20,7 +20,7 @@
 function install_depends() {
     local name="$1"
     if command -v "$name" &> /dev/null; then
-        echo "[✅] ${name}: $(eval $name --version | head -n 1)"
+        echo "[V] ${name}: $(eval $name --version | head -n 1)"
         return 0
     else
         if [[ "$name" == "rustup" || "$name" == "cargo" ]]; then
@@ -33,7 +33,7 @@ function install_depends() {
             brew install "$name"
         fi
     fi
-    echo "[✅] ${name}: $(eval $name --version)"
+    echo "[V] ${name}: $(eval $name --version)"
 }
 
 # 定义跨平台sed函数

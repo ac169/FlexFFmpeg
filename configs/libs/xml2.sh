@@ -38,8 +38,13 @@ else
 fi
 
 # pre compiled
-export PRE_COMPILE_TAG_TVOS=xml2-2.15.3-260827104329
-export PRE_COMPILE_TAG_MACOS=xml2-2.15.3-260827104329
-export PRE_COMPILE_TAG_IOS=xml2-2.15.3-260827104329
-export PRE_COMPILE_TAG_ANDROID=xml2-2.15.3-260827104329
-export PRE_COMPILE_TAG_OHOS=xml2-2.15.3-261031222031
+# Precompiled release tag.
+# PRE_COMPILE_TAG: Default tag used by all platforms.
+# PRE_COMPILE_TAG_<PLATFORM>: Optional platform-specific override.
+# Platform-specific tags take precedence over the default tag.
+#
+# Example:
+# export PRE_COMPILE_TAG=20260827-1054
+# export PRE_COMPILE_TAG_IOS=2026103-1222
+
+export PRE_COMPILE_TAG=20261225-1450

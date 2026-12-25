@@ -30,10 +30,10 @@ echo "----------------------"
 pkg-config --libs x264 --silence-errors >/dev/null && enable_x264=1
 
 if [[ $enable_x264 ]];then
-    echo "[✅] --enable-libx264 : $(pkg-config --modversion x264)"
+    echo "[V] --enable-libx264 : $(pkg-config --modversion x264)"
     THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --enable-gpl --enable-libx264 --enable-encoder=libx264"
 else
-    echo "[❌] --disable-libx264"
+    echo "[X] --disable-libx264"
 fi
 
 echo "----------------------"
@@ -41,10 +41,10 @@ echo "----------------------"
 pkg-config --libs x265 --silence-errors >/dev/null && enable_x265=1
 
 if [[ $enable_x265 ]];then
-    echo "[✅] --enable-libx265 : $(pkg-config --modversion x265)"
+    echo "[V] --enable-libx265 : $(pkg-config --modversion x265)"
     THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --enable-gpl --enable-libx265 --enable-encoder=libx265"
 else
-    echo "[❌] --disable-libx265"
+    echo "[X] --disable-libx265"
 fi
 
 # echo "----------------------"
@@ -52,10 +52,10 @@ fi
 # pkg-config --libs fdk-aac --silence-errors >/dev/null && enable_aac=1
 
 # if [[ $enable_aac ]];then
-#     echo "[✅] --enable-libfdk-aac : $(pkg-config --modversion fdk-aac)"
+#     echo "[V] --enable-libfdk-aac : $(pkg-config --modversion fdk-aac)"
 #     THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --enable-nonfree --enable-libfdk-aac"
 # else
-#     echo "[❌] --disable-libfdk-aac"
+#     echo "[X] --disable-libfdk-aac"
 # fi
 
 # echo "----------------------"
@@ -63,10 +63,10 @@ fi
 # pkg-config --libs mp3lame --silence-errors >/dev/null && enable_lame=1
 
 # if [[ $enable_lame ]];then
-#     echo "[✅] --enable-libmp3lame : $(pkg-config --modversion mp3lame)"
+#     echo "[V] --enable-libmp3lame : $(pkg-config --modversion mp3lame)"
 #     THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --enable-gpl --enable-libmp3lame"
 # else
-#     echo "[❌] --disable-libmp3lame"
+#     echo "[X] --disable-libmp3lame"
 # fi
 
 
@@ -130,10 +130,10 @@ echo "----------------------"
 pkg-config --libs opus --silence-errors >/dev/null && enable_opus=1
 
 if [[ $enable_opus ]];then
-    echo "[✅] --enable-libopus : $(pkg-config --modversion opus)"
+    echo "[V] --enable-libopus : $(pkg-config --modversion opus)"
     THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --enable-libopus --enable-decoder=opus"
 else
-    echo "[❌] --disable-libopus --disable-decoder=opus"
+    echo "[X] --disable-libopus --disable-decoder=opus"
 fi
 
 echo "----------------------"
@@ -147,10 +147,10 @@ if [[ $result ]]; then
     pkg-config --libs dav1d --silence-errors >/dev/null && enable_dav1d=1
 
     if [[ $enable_dav1d ]];then
-        echo "[✅] --enable-libdav1d : $(pkg-config --modversion dav1d)"
+        echo "[V] --enable-libdav1d : $(pkg-config --modversion dav1d)"
         THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --enable-libdav1d --enable-decoder=libdav1d"
     else
-        echo "[❌] --disable-libdav1d --disable-decoder=libdav1d"
+        echo "[X] --disable-libdav1d --disable-decoder=libdav1d"
     fi
     echo "----------------------"
 fi
@@ -158,10 +158,10 @@ fi
 #从FFmpeg7.1.1开始支持硬解av1，苹果需要M3芯片
 result=$(gt_or_equal "$GIT_REPO_VERSION" "7.1.1")
 if [[ $result ]]; then
-    echo "[✅] --enable hw av1 decoder"
+    echo "[V] --enable hw av1 decoder"
     THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --enable-decoder=av1"
 else
-    echo "[❌] --disable hw av1 decoder"
+    echo "[X] --disable hw av1 decoder"
 fi
 
 echo "----------------------"
@@ -172,15 +172,15 @@ if [[ $result ]]; then
     pkg-config --libs libsmb2 --silence-errors >/dev/null && enable_smb2=1
 
     if [[ $enable_smb2 ]];then
-        echo "[✅] --enable-libsmb2 : $(pkg-config --modversion libsmb2)"
+        echo "[V] --enable-libsmb2 : $(pkg-config --modversion libsmb2)"
         THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --enable-libsmb2 --enable-protocol=libsmb2"
     else
-        echo "[❌] --disable-libsmb2 --disable-protocol=libsmb2"
+        echo "[X] --disable-libsmb2 --disable-protocol=libsmb2"
     fi
 
     echo "----------------------"
 
-    echo "[✅] --enable-parser=av3a"
+    echo "[V] --enable-parser=av3a"
     THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --enable-parser=av3a --enable-demuxer=av3a"
     echo "----------------------"
 fi
@@ -188,10 +188,10 @@ fi
 pkg-config --libs libbluray --silence-errors >/dev/null && enable_bluray=1
 
 if [[ $enable_bluray ]];then
-    echo "[✅] --enable-libbluray : $(pkg-config --modversion libbluray)"
+    echo "[V] --enable-libbluray : $(pkg-config --modversion libbluray)"
     THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --enable-libbluray --enable-protocol=bluray"
 else
-    echo "[❌] --disable-libbluray --disable-protocol=bluray"
+    echo "[X] --disable-libbluray --disable-protocol=bluray"
 fi
 
 echo "----------------------"
@@ -203,12 +203,12 @@ if [[ $result ]]; then
     pkg-config --libs dvdread --silence-errors >/dev/null && enable_dvdread=1
     pkg-config --libs dvdnav --silence-errors >/dev/null && enable_dvdnav=1
     if [[ $enable_dvdread && $enable_dvdnav ]];then
-        echo "[✅] --enable-demuxer=dvdvideo --enable-gpl --enable-libdvdread : $(pkg-config --modversion dvdread)"
+        echo "[V] --enable-demuxer=dvdvideo --enable-gpl --enable-libdvdread : $(pkg-config --modversion dvdread)"
         #libdvdread is gpl and --enable-gpl is not specified.
         THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --enable-libdvdread --enable-libdvdnav --enable-demuxer=dvdvideo --enable-gpl"
         is_gpl=1
     else
-        echo "[❌] --disable-dvdvideo"
+        echo "[X] --disable-dvdvideo"
     fi
     echo "----------------------"
 else
@@ -216,11 +216,11 @@ else
     if [[ $dvd_feature ]]; then
         pkg-config --libs dvdread --silence-errors >/dev/null && enable_dvdread=1
         if [[ $enable_dvdread ]];then
-            echo "[✅] --enable-libdvdread : $(pkg-config --modversion dvdread)"
+            echo "[V] --enable-libdvdread : $(pkg-config --modversion dvdread)"
             THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --enable-libdvdread --enable-protocol=dvd"
             is_gpl=1
         else
-            echo "[❌] --disable-dvd protocol"
+            echo "[X] --disable-dvd protocol"
         fi
         echo "----------------------"
     fi
@@ -230,13 +230,13 @@ fi
 pkg-config --libs openssl --silence-errors >/dev/null && enable_openssl=1
 
 if [[ $enable_openssl ]];then
-    echo "[✅] --enable-openssl : $(pkg-config --modversion openssl)"
+    echo "[V] --enable-openssl : $(pkg-config --modversion openssl)"
     THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --enable-openssl"
     if [[ $is_gpl -eq 1 ]]; then
         THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --enable-nonfree"
     fi
 else
-    echo "[❌] --disable-openssl"
+    echo "[X] --disable-openssl"
 fi
 
 echo "----------------------"
@@ -246,10 +246,10 @@ if [[ $result ]]; then
     pkg-config --libs uavs3d --silence-errors >/dev/null && enable_uavs3d=1
 
     if [[ $enable_uavs3d ]];then
-        echo "[✅] --enable-libuavs3d : $(pkg-config --modversion uavs3d)"
+        echo "[V] --enable-libuavs3d : $(pkg-config --modversion uavs3d)"
         THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --enable-libuavs3d --enable-decoder=libuavs3d"
     else
-        echo "[❌] --disable-libuavs3d --disable-decoder=libuavs3d"
+        echo "[X] --disable-libuavs3d --disable-decoder=libuavs3d"
     fi
 
     echo "----------------------"
@@ -258,10 +258,10 @@ fi
 pkg-config --libs libxml-2.0 --silence-errors >/dev/null && enable_xml2=1
 
 if [[ $enable_xml2 ]];then
-    echo "[✅] --enable-libxml2 : $(pkg-config --modversion libxml-2.0)"
+    echo "[V] --enable-libxml2 : $(pkg-config --modversion libxml-2.0)"
     THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --enable-demuxer=dash --enable-libxml2"
 else
-    echo "[❌] --disable-demuxer=dash --disable-libxml2"
+    echo "[X] --disable-demuxer=dash --disable-libxml2"
 fi
 
 echo "----------------------"
@@ -271,10 +271,10 @@ if [[ $result && $MR_PLAT != 'android' ]]; then
     enable_webp=
     pkg-config --libs libwebp --silence-errors >/dev/null && enable_webp=1
     if [[ $enable_webp ]];then
-        echo "[✅] --enable-libwebp --enable-decoder=webp : $(pkg-config --modversion libwebp)"
+        echo "[V] --enable-libwebp --enable-decoder=webp : $(pkg-config --modversion libwebp)"
         THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --enable-libwebp --enable-demuxer=webp --enable-decoder=libwebp"
     else
-        echo "[❌] --disable-libwebp --disable-decoder=libwebp"
+        echo "[X] --disable-libwebp --disable-decoder=libwebp"
         THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --disable-libwebp --disable-demuxer=webp --disable-decoder=libwebp"
     fi
     echo "----------------------"
@@ -289,20 +289,20 @@ fi
 # pkg-config --libs libplacebo --silence-errors >/dev/null && enable_placebo=1
 
 # if [[ $enable_placebo ]];then
-#     echo "[✅] --enable-libplacebo"
+#     echo "[V] --enable-libplacebo"
 #     THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --enable-libplacebo"
 # else
-#     echo "[❌] --disable-libplacebo"
+#     echo "[X] --disable-libplacebo"
 # fi
 # echo "----------------------"
 
 # pkg-config --libs avs3ad --silence-errors >/dev/null && enable_avs3ad=1
 
 # if [[ $enable_avs3ad ]];then
-#     echo "[✅] --enable-decoder=av3a"
+#     echo "[V] --enable-decoder=av3a"
 #     THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --enable-parser=av3a"
 # else
-#     echo "[❌] --disable-decoder=av3a"
+#     echo "[X] --disable-decoder=av3a"
 # fi
 
 
@@ -353,7 +353,7 @@ case "$MR_PLAT" in
     THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --enable-hwaccel=*_videotoolbox"
     if [[ "$MR_PLAT" == "macos" && "$MR_ARCH" == "x86_64" ]]; then
         THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --disable-hwaccel=vp9_videotoolbox"
-        echo "[❌] --disable-hwaccel=vp9_videotoolbox for macos x86_64,https://trac.ffmpeg.org/ticket/9599"
+        echo "[X] --disable-hwaccel=vp9_videotoolbox for macos x86_64,https://trac.ffmpeg.org/ticket/9599"
     fi
     # enable iconv
     THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --enable-iconv"

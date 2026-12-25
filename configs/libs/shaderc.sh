@@ -32,4 +32,15 @@ if [[ "$GIT_SHADERC_UPSTREAM" != "" ]] ;then
 else
     export GIT_UPSTREAM=https://github.com/google/shaderc.git
 fi
-export PRE_COMPILE_TAG_MACOS=shaderc-v2026.3-260824210917
+
+# pre compiled
+# Precompiled release tag.
+# PRE_COMPILE_TAG: Default tag used by all platforms.
+# PRE_COMPILE_TAG_<PLATFORM>: Optional platform-specific override.
+# Platform-specific tags take precedence over the default tag.
+#
+# Example:
+# export PRE_COMPILE_TAG=20260827-1054
+# export PRE_COMPILE_TAG_IOS=2026103-1222
+
+export PRE_COMPILE_TAG_MACOS=20261225-1450

@@ -36,8 +36,13 @@ fi
 
 
 # pre compiled
-export PRE_COMPILE_TAG_IOS=ffmpeg8-8.1.1-260515202139
-export PRE_COMPILE_TAG_MACOS=ffmpeg8-8.1.1-260515202139
-export PRE_COMPILE_TAG_TVOS=ffmpeg8-8.1.1-260515202139
-export PRE_COMPILE_TAG_ANDROID=ffmpeg8-8.1.1-260515202139
-export PRE_COMPILE_TAG_OHOS=ffmpeg8-8.1.1-260515202139
+# Precompiled release tag.
+# PRE_COMPILE_TAG: Default tag used by all platforms.
+# PRE_COMPILE_TAG_<PLATFORM>: Optional platform-specific override.
+# Platform-specific tags take precedence over the default tag.
+#
+# Example:
+# export PRE_COMPILE_TAG=20260827-1054
+# export PRE_COMPILE_TAG_IOS=2026103-1222
+
+export PRE_COMPILE_TAG=20261225-1450

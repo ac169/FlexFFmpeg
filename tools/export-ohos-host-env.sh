@@ -36,7 +36,7 @@ function install_depends() {
         check_name="glibtool"
     fi
     if command -v "$check_name" &> /dev/null; then
-        echo "[✅] ${name}: $("$check_name" --version | head -n 1)"
+        echo "[V] ${name}: $("$check_name" --version | head -n 1)"
         return 0
     else
         if [[ "$name" == "rustup" || "$name" == "cargo" ]]; then
@@ -49,7 +49,7 @@ function install_depends() {
             brew install "$name"
         fi
     fi
-    echo "[✅] ${name}: $("$check_name" --version | head -n 1)"
+    echo "[V] ${name}: $("$check_name" --version | head -n 1)"
 }
 
 # 定义跨平台sed函数

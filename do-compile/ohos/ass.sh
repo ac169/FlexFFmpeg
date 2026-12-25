@@ -24,9 +24,9 @@ function check_lib()
 {
     local lib=$1
     if pkg-config --exists "$lib"; then
-        echo "[✅] $lib : $(pkg-config --modversion $lib)" #, $(pkg-config --cflags $lib)
+        echo "[V] $lib : $(pkg-config --modversion $lib)" #, $(pkg-config --cflags $lib)
     else
-        echo "[❌] $lib not found!" >&2
+        echo "[X] $lib not found!" >&2
         return 1
     fi
 }
@@ -60,4 +60,4 @@ CHECK
 "$MR_TRIPLE_CXX" $MR_DEFAULT_CFLAGS $(pkg-config --cflags libass) \
     "$MR_BUILD_SOURCE/ass-link-check.cpp" \
     -o "$MR_BUILD_SOURCE/ass-link-check" $(pkg-config --libs --static libass)
-echo "[✅] libass and its static dependencies link for $MR_ARCH"
+echo "[V] libass and its static dependencies link for $MR_ARCH"

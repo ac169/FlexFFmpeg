@@ -37,11 +37,12 @@ function parse_lib_config() {
     done
     local config_name=${config_file_name%.sh}
     
-    local t=$(echo "PRE_COMPILE_TAG_$MR_PLAT" | tr '[:lower:]' '[:upper:]')
-    local vt=$(eval echo "\$$t")
+    local t="PRE_COMPILE_TAG_$(echo "$MR_PLAT" | tr '[:lower:]' '[:upper:]')"
+    local platform_tag="${!t}"
+    local vt="${platform_tag:-${PRE_COMPILE_TAG:-}}"
     
     if [[ -z "$vt" ]]; then
-        echo "❌ Missing $t in $lib_config; cannot install $config_name for $MR_PLAT." >&2
+        echo "X Missing PRE_COMPILE_TAG or $t in $lib_config; cannot install $config_name for $MR_PLAT." >&2
         exit 1
     fi
     
@@ -66,11 +67,12 @@ function do_install_a_lib()
 (
     local lib_config="$1"
     lib_config=$(make_absolute_path "$lib_config")
-    [[ ! -f "$lib_config" ]] && (echo "❌$lib_config config not exist,install will stop."; exit 1;)
+    [[ ! -f "$lib_config" ]] && (echo "X$lib_config config not exist,install will stop."; exit 1;)
         
     echo "===[install $lib_config]===================="
     # Only tags explicitly defined by this config may be used.
     # Clear inherited tags as well as isolating each library in a subshell.
+    unset PRE_COMPILE_TAG
     local tag_var
     for tag_var in "${!PRE_COMPILE_TAG_@}"; do
         unset "$tag_var"

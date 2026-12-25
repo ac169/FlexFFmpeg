@@ -38,8 +38,13 @@ else
 fi
 
 # pre compiled
-export PRE_COMPILE_TAG_TVOS=unibreak-7.0-260824183653
-export PRE_COMPILE_TAG_MACOS=unibreak-7.0-260824183653
-export PRE_COMPILE_TAG_IOS=unibreak-7.0-260824183653
-export PRE_COMPILE_TAG_ANDROID=unibreak-7.0-260824183653
-export PRE_COMPILE_TAG_OHOS=unibreak-7.0-261031222121
+# Precompiled release tag.
+# PRE_COMPILE_TAG: Default tag used by all platforms.
+# PRE_COMPILE_TAG_<PLATFORM>: Optional platform-specific override.
+# Platform-specific tags take precedence over the default tag.
+#
+# Example:
+# export PRE_COMPILE_TAG=20260827-1054
+# export PRE_COMPILE_TAG_IOS=2026103-1222
+
+export PRE_COMPILE_TAG=20261225-1450

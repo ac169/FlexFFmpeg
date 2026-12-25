@@ -23,10 +23,10 @@ export LIB_DEPENDS_BIN="cmake"
 export CMAKE_TARGETS_NAME=yuv
 export GIT_LOCAL_REPO=extra/yuv
 
-# ✅----------------
+# V----------------
 # 4e8a843b 2024年4月1日 使用单个.a
 # f94b8cf7 2024年4月8日 使用单个.a
-# ❌----------------
+# X----------------
 # b5a18f9d 2024年12月30日 使用多个.a
 # efd164d6 2024年6月18日  使用多个.a
 # 3af6cafe 2024年4月11日  使用多个.a
@@ -45,7 +45,13 @@ else
 fi
 
 # pre compiled
-export PRE_COMPILE_TAG_TVOS=yuv-main-f94b8cf7-260824190103
-export PRE_COMPILE_TAG_MACOS=yuv-main-f94b8cf7-260824190103
-export PRE_COMPILE_TAG_IOS=yuv-main-f94b8cf7-260824190103
-export PRE_COMPILE_TAG_ANDROID=yuv-main-f94b8cf7-260824190103
+# Precompiled release tag.
+# PRE_COMPILE_TAG: Default tag used by all platforms.
+# PRE_COMPILE_TAG_<PLATFORM>: Optional platform-specific override.
+# Platform-specific tags take precedence over the default tag.
+#
+# Example:
+# export PRE_COMPILE_TAG=20260827-1054
+# export PRE_COMPILE_TAG_IOS=2026103-1222
+
+export PRE_COMPILE_TAG=20261225-1450

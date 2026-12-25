@@ -36,9 +36,13 @@ export GIT_COMMIT=n7.1.3 #origin/release/5.1
 export GIT_REPO_VERSION=7.1.3
 
 # pre compiled
+# Precompiled release tag.
+# PRE_COMPILE_TAG: Default tag used by all platforms.
+# PRE_COMPILE_TAG_<PLATFORM>: Optional platform-specific override.
+# Platform-specific tags take precedence over the default tag.
+#
+# Example:
+# export PRE_COMPILE_TAG=20260827-1054
+# export PRE_COMPILE_TAG_IOS=2026103-1222
 
-export PRE_COMPILE_TAG_TVOS=ffmpeg7-7.1.3-260729162608
-export PRE_COMPILE_TAG_MACOS=ffmpeg7-7.1.3-260729162608
-export PRE_COMPILE_TAG_IOS=ffmpeg7-7.1.3-260729162608
-
-export PRE_COMPILE_TAG_ANDROID=ffmpeg7-7.1.1-250606143631
+export PRE_COMPILE_TAG=20261225-1450

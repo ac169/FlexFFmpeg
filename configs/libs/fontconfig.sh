@@ -34,8 +34,13 @@ else
 fi
 
 # pre compiled
-export PRE_COMPILE_TAG_IOS=fontconfig-2.16.0-250226074147
-export PRE_COMPILE_TAG_TVOS=fontconfig-2.16.0-250226074147
-export PRE_COMPILE_TAG_MACOS=fontconfig-2.16.0-250226074147
-export PRE_COMPILE_TAG_ANDROID=fontconfig-2.18.3-260827104627
-export PRE_COMPILE_TAG_OHOS=fontconfig-2.18.3-261031222341
+# Precompiled release tag.
+# PRE_COMPILE_TAG: Default tag used by all platforms.
+# PRE_COMPILE_TAG_<PLATFORM>: Optional platform-specific override.
+# Platform-specific tags take precedence over the default tag.
+#
+# Example:
+# export PRE_COMPILE_TAG=20260827-1054
+# export PRE_COMPILE_TAG_IOS=2026103-1222
+
+export PRE_COMPILE_TAG=20261225-1450
