@@ -128,10 +128,12 @@ jobs:
             case "$platform" in
               all)
                 echo "compile fontconfig for android"
+                rm -rf build || git reset --hard || git pull origin
                 .github/workflows/install-dependencies.sh "$lib_name" android
                 .github/workflows/onestep.sh "$lib_name" android "$Draft" "$Verbose" $BATCH_TAG
 
                 echo "compile fontconfig for ohos"
+                rm -rf build || git reset --hard || git pull origin
                 .github/workflows/install-dependencies.sh "$lib_name" ohos
                 .github/workflows/onestep.sh "$lib_name" ohos "$Draft" "$Verbose" $BATCH_TAG
                 return
