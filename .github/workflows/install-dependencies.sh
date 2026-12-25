@@ -54,10 +54,8 @@ case $LIB_NAME in
             *) platforms=("$PLAT") ;;
         esac
         for platform in "${platforms[@]}"; do
-            if [[ $platform == ohos ]]; then
-                install_dependencies -l 'freetype harfbuzz fribidi unibreak' -p "$platform"
-            elif [[ $platform == android ]]; then
-                install_dependencies -l 'harfbuzz fribidi unibreak fontconfig' -p "$platform"
+            if [[ "$platform" == "ohos" || "$platform" == "android" ]]; then
+                install_dependencies -l 'freetype harfbuzz fribidi unibreak fontconfig' -p "$platform"
             else
                 install_dependencies -l 'harfbuzz fribidi unibreak' -p "$platform"
             fi
@@ -99,6 +97,7 @@ case $LIB_NAME in
             install_dependencies -l 'openssl3 opus bluray dav1d dvdnav uavs3d smb2 webp' -p tvos
             install_dependencies -l 'openssl3 opus bluray dav1d dvdnav uavs3d smb2 webp' -p macos
             install_dependencies -l 'openssl3 opus bluray dav1d dvdnav uavs3d smb2 soundtouch' -p android
+            install_dependencies -l 'openssl3 opus bluray dav1d dvdnav uavs3d smb2 soundtouch' -p ohos
         elif [[ $PLAT == apple ]];then
             install_dependencies -l 'openssl3 opus bluray dav1d dvdnav uavs3d smb2 webp' -p ios
             install_dependencies -l 'openssl3 opus bluray dav1d dvdnav uavs3d smb2 webp' -p tvos
@@ -117,7 +116,8 @@ case $LIB_NAME in
             install_dependencies -l 'openssl3 opus bluray dav1d dvdread uavs3d smb2' -p ios
             install_dependencies -l 'openssl3 opus bluray dav1d dvdread uavs3d smb2' -p tvos
             install_dependencies -l 'openssl3 opus bluray dav1d dvdread uavs3d smb2' -p macos
-            install_dependencies -l 'openssl3 opus bluray dav1d dvdread uavs3d smb2' -p android
+            install_dependencies -l 'openssl3 opus bluray dav1d dvdread uavs3d smb2 soundtouch' -p android
+            install_dependencies -l 'openssl3 opus bluray dav1d dvdread uavs3d smb2 soundtouch' -p ohos
         elif [[ $PLAT == apple ]];then
             install_dependencies -l 'openssl3 opus bluray dav1d dvdread uavs3d smb2' -p ios
             install_dependencies -l 'openssl3 opus bluray dav1d dvdread uavs3d smb2' -p tvos
@@ -135,7 +135,8 @@ case $LIB_NAME in
             install_dependencies -l 'openssl' -p ios
             install_dependencies -l 'openssl' -p tvos
             install_dependencies -l 'openssl' -p macos
-            install_dependencies -l 'openssl' -p android
+            install_dependencies -l 'openssl soundtouch' -p android
+            install_dependencies -l 'openssl soundtouch' -p ohos
         elif [[ $PLAT == apple ]];then
             install_dependencies -l 'openssl' -p ios
             install_dependencies -l 'openssl' -p tvos

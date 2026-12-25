@@ -126,13 +126,24 @@ jobs:
           local platform=$Platform
           
           if [[ "$lib_name" == "fontconfig" ]]; then
-            if [[ "$platform" == "all" ]]; then
-              echo "force platform to android for fontconfig"
-              platform='android'
-            elif [[ "$platform" != "android" ]]; then
-              echo "Skip fontconfig for $platform"
-              return
-            fi
+            case "$platform" in
+              all)
+                echo "compile fontconfig for android"
+                .github/workflows/install-dependencies.sh "$lib_name" android
+                .github/workflows/onestep.sh "$lib_name" android "$Draft" "$Verbose"
+
+                echo "compile fontconfig for ohos"
+                .github/workflows/install-dependencies.sh "$lib_name" ohos
+                .github/workflows/onestep.sh "$lib_name" ohos "$Draft" "$Verbose"
+                return
+                ;;
+              android|ohos)
+                ;;
+              *)
+                echo "Skip fontconfig for $platform"
+                return
+                ;;
+            esac
           fi
 
           if [[ "$lib_name" == "webp" ]]; then
