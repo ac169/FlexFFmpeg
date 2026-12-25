@@ -1,0 +1,63 @@
+
+name: Copy Release Assets
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_tag:
+        description: "Source Release Tag"
+        required: true
+        type: string
+      target_tag:
+        description: "Target Release Tag"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Copy release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          SOURCE_TAG: ${{ inputs.source_tag }}
+          TARGET_TAG: ${{ inputs.target_tag }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ "$SOURCE_TAG" == "$TARGET_TAG" ]]; then
+            echo "Source and target tags must be different."
+            exit 1
+          fi
+
+          TMP_DIR=$(mktemp -d)
+          trap 'rm -rf "$TMP_DIR"' EXIT
+
+          echo "Downloading assets from $SOURCE_TAG"
+
+          gh release download "$SOURCE_TAG" \
+            --repo "$REPO" \
+            --dir "$TMP_DIR"
+
+          mapfile -d '' FILES < <(
+            find "$TMP_DIR" -maxdepth 1 -type f -print0
+          )
+
+          if (( ${#FILES[@]} == 0 )); then
+            echo "No release assets found."
+            exit 0
+          fi
+
+          echo "Uploading assets to $TARGET_TAG"
+
+          gh release upload "$TARGET_TAG" \
+            --repo "$REPO" \
+            "${FILES[@]}"
+
+          echo "All release assets copied successfully."
