@@ -21,18 +21,6 @@ if ! command -v rustup &> /dev/null; then
     return 0
 fi
 
-case "$MR_PLAT" in
-macos)
-    rustup target add aarch64-apple-darwin x86_64-apple-darwin
-    ;;
-tvos)
-    rustup target add aarch64-apple-tvos aarch64-apple-tvos-sim x86_64-apple-tvos
-    ;;
-ios)
-    rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
-    ;;
-esac
-
 arch_target() {
     local arch="$1"
     local plat="$2"
@@ -113,6 +101,14 @@ rust_c_build() {
     local target
     target=$(arch_target "$MR_ARCH" "$MR_PLAT")
 
+    local tc=""
+    local build_std=""
+    if ! rustup target add "$target" 2>/dev/null; then
+        rustup toolchain install nightly --profile minimal --component rust-src
+        tc="nightly"
+        build_std="-Z build-std=std,panic_abort"
+    fi
+
     echo "----------------------"
     echo "[*] compile $LIB_NAME"
     echo "---------------------"
@@ -124,7 +120,8 @@ rust_c_build() {
     echo "----------------------"
 
     
-    cargo cinstall \
+    cargo $tc cinstall \
+        $build_std \
         --manifest-path="$manifest_path" \
         --target="$target" \
         --prefix="$MR_BUILD_PREFIX" \
