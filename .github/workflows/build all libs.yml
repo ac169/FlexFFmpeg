@@ -57,13 +57,9 @@ on:
           - smb2
           - webp
           - ijkffmpeg
-          - fftutorial
-          - ffmpeg4
-          - ffmpeg5
           - ffmpeg6
           - ffmpeg7
           - ffmpeg8
-          - ffmpeg8-bin
       draft:
         description: 'create a draft release with assets and notes; do not update published dependency tags'
         required: false
@@ -229,7 +225,6 @@ jobs:
           "dovi"
           "placebo"
           "ijkffmpeg"
-          "fftutorial"
           "ffmpeg6"
           "ffmpeg7"
           "ffmpeg8"
