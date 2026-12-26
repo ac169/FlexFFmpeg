@@ -105,7 +105,7 @@ rust_c_build() {
     local build_std=""
     if ! rustup target add "$target" 2>/dev/null; then
         rustup toolchain install nightly --profile minimal --component rust-src
-        tc="nightly"
+        tc="+nightly"
         build_std="-Z build-std=std,panic_abort"
     fi
 
