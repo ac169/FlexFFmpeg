@@ -43,11 +43,6 @@ on:
           - soundtouch
           - opus
           - openssl3
-          - lcms2
-          - shaderc
-          - moltenvk
-          - dovi
-          - placebo
           - dvdread
           - dvdnav
           - bluray
@@ -56,6 +51,11 @@ on:
           - x265
           - smb2
           - webp
+          - lcms2
+          - shaderc
+          - moltenvk
+          - dovi
+          - placebo
           - ijkffmpeg
           - ffmpeg6
           - ffmpeg7
@@ -143,55 +143,20 @@ jobs:
             esac
           fi
 
-          if [[ "$lib_name" == "webp" ]]; then
-            if [[ "$platform" == "android" ]]; then
-              echo "Skip webp for android"
-              return
-            elif [[ "$platform" == "all" ]]; then
-              echo "Skip webp for android"
-              platform='apple'
-            fi
-          fi
-
-          if [[ "$lib_name" == "moltenvk" ]]; then
-            if [[ "$platform" == "android" ]]; then
-              echo "Skip moltenvk for android"
-              return
-            elif [[ "$platform" == "all" ]]; then
-              echo "Skip moltenvk for android"
-              platform='apple'
-            fi
-          fi
-
-          if [[ "$lib_name" == "shaderc" ]]; then
-            if [[ "$platform" == "android" ]]; then
-              echo "Skip shaderc for android"
-              return
-            elif [[ "$platform" == "all" ]]; then
-              echo "Skip shaderc for android"
-              platform='apple'
-            fi
-          fi
-
-          if [[ "$lib_name" == "dovi" ]]; then
-            if [[ "$platform" == "android" ]]; then
-              echo "Skip dovi for android"
-              return
-            elif [[ "$platform" == "all" ]]; then
-              echo "Skip dovi for android"
-              platform='apple'
-            fi
-          fi
-
-          if [[ "$lib_name" == "placebo" ]]; then
-            if [[ "$platform" == "android" ]]; then
-              echo "Skip placebo for android"
-              return
-            elif [[ "$platform" == "all" ]]; then
-              echo "Skip placebo for android"
-              platform='apple'
-            fi
-          fi
+          case "$lib_name" in
+            webp|lcms2|shaderc|moltenvk|dovi|placebo)
+              case "$platform" in
+                android|ohos)
+                  echo "Skip $lib_name for $platform"
+                  return
+                  ;;
+                all)
+                  echo "Skip $lib_name for android and ohos, build apple only"
+                  platform='apple'
+                  ;;
+              esac
+              ;;
+          esac
 
           echo "------compile $platform $lib_name------------------------------------"
           rm -rf build || git reset --hard || git pull origin
