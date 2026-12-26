@@ -149,20 +149,6 @@ case $LIB_NAME in
             install_dependencies -l 'soundtouch' -p $PLAT
         fi
     ;;
-    fftutorial)
-        if [[ $PLAT == all ]];then
-            install_dependencies -l 'openssl' -p ios
-            install_dependencies -l 'openssl' -p tvos
-            install_dependencies -l 'openssl' -p macos
-            install_dependencies -l 'openssl' -p android
-        elif [[ $PLAT == apple ]];then
-            install_dependencies -l 'openssl' -p ios
-            install_dependencies -l 'openssl' -p tvos
-            install_dependencies -l 'openssl' -p macos
-        else
-            install_dependencies -l 'openssl' -p $PLAT
-        fi
-    ;;
     harfbuzz)
         case $PLAT in
             all) platforms=(ios macos tvos android ohos) ;;
@@ -187,18 +173,14 @@ case $LIB_NAME in
         done
     ;;
     dvdnav)
-        if [[ $PLAT == all ]];then
-            install_dependencies -l 'dvdread' -p ios
-            install_dependencies -l 'dvdread' -p tvos
-            install_dependencies -l 'dvdread' -p macos
-            install_dependencies -l 'dvdread' -p android
-        elif [[ $PLAT == apple ]];then
-            install_dependencies -l 'dvdread' -p ios
-            install_dependencies -l 'dvdread' -p tvos
-            install_dependencies -l 'dvdread' -p macos
-        else
-            install_dependencies -l 'dvdread' -p $PLAT
-        fi
+        case $PLAT in
+            all) platforms=(ios macos tvos android ohos) ;;
+            apple) platforms=(ios macos tvos) ;;
+            *) platforms=("$PLAT") ;;
+        esac
+        for platform in "${platforms[@]}"; do
+            install_dependencies -l 'dvdread' -p "$platform"
+        done
     ;;
     moltenvk)
         if [[ $LIST_DEPENDENCIES != 1 ]]; then
