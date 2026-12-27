@@ -59,6 +59,7 @@ if [[ "$ENABLE_BIN" == "1" ]]; then
 fi
 
 C_FLAGS="$MR_DEFAULT_CFLAGS"
+pkg-config --exists libwebp && C_FLAGS="$C_FLAGS $(pkg-config --cflags libwebp)"
 
 if [[ "$ENABLE_BIN" == "1" ]]; then
     EXTRA_LDFLAGS=
