@@ -54,6 +54,9 @@ fi
 # Native AAC avoids a nonfree external encoder; OHCodec provides H.264 without x264.
 CFG_FLAGS="$CFG_FLAGS --enable-encoder=aac"
 
+# libwebp is only built for Apple targets; disable it here to prevent host leakage.
+CFG_FLAGS="$CFG_FLAGS --disable-libwebp"
+
 # OpenHarmony Native SDK omits vulkan_beta.h required by FFmpeg Vulkan headers.
 CFG_FLAGS="$CFG_FLAGS --disable-vulkan"
 

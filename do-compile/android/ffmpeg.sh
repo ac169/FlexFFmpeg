@@ -44,6 +44,8 @@ EXTRA_LDFLAGS="-Wl,-z,max-page-size=16384"
 C_FLAGS="$C_FLAGS $MR_DEFAULT_CFLAGS"
 LDFLAGS="$C_FLAGS $EXTRA_LDFLAGS"
 
+# libwebp is only built for Apple targets; disable it here to prevent host leakage.
+CFG_FLAGS="$CFG_FLAGS --disable-libwebp"
 
 echo "----------------------"
 echo "[*] configure"
