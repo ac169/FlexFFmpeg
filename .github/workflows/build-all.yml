@@ -144,22 +144,6 @@ jobs:
               ;;
           esac
 
-          # webp 支持全 Apple 平台 (iOS / tvOS / macOS)
-          case "$lib_name" in
-            webp)
-              case "$platform" in
-                android|ohos)
-                  echo "Skip $lib_name for $platform"
-                  return
-                  ;;
-                all)
-                  echo "Skip $lib_name for android and ohos, build apple only"
-                  platform='apple'
-                  ;;
-              esac
-              ;;
-          esac
-
           # placebo 及其渲染依赖链仅支持 macOS
           case "$lib_name" in
             lcms2|shaderc|moltenvk|dovi|placebo)
