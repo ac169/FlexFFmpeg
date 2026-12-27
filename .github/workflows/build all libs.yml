@@ -143,7 +143,7 @@ jobs:
           esac
 
           case "$lib_name" in
-            webp|lcms2|shaderc|moltenvk|dovi|placebo)
+            webp)
               case "$platform" in
                 android|ohos)
                   echo "Skip $lib_name for $platform"
@@ -152,6 +152,24 @@ jobs:
                 all)
                   echo "Skip $lib_name for android and ohos, build apple only"
                   platform='apple'
+                  ;;
+              esac
+              ;;
+          esac
+
+          # placebo 及其渲染依赖链仅支持 macOS
+          case "$lib_name" in
+            lcms2|shaderc|moltenvk|dovi|placebo)
+              case "$platform" in
+                macos)
+                  ;;
+                all|apple)
+                  echo "Skip $lib_name for non-macos platforms, build macos only"
+                  platform='macos'
+                  ;;
+                *)
+                  echo "Skip $lib_name for $platform"
+                  return
                   ;;
               esac
               ;;
