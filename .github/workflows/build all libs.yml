@@ -42,6 +42,7 @@ on:
           - yuv
           - soundtouch
           - opus
+          - openssl
           - openssl3
           - dvdread
           - dvdnav
@@ -120,6 +121,7 @@ jobs:
           local lib_name=$1
           local platform=$Platform
 
+          # fontconfig soundtouch 仅仅 android ohos 平台需要
           case "$lib_name" in
             fontconfig|soundtouch)
               case "$platform" in
@@ -142,6 +144,7 @@ jobs:
               ;;
           esac
 
+          # webp 支持全 Apple 平台 (iOS / tvOS / macOS)
           case "$lib_name" in
             webp)
               case "$platform" in
@@ -192,6 +195,7 @@ jobs:
           "yuv"
           "soundtouch"
           "opus"
+          "openssl"
           "openssl3"
           "dvdread"
           "dvdnav"

@@ -193,16 +193,8 @@ case $LIB_NAME in
         fi
     ;;
     placebo)
-        if [[ $PLAT == all ]];then
-            install_dependencies -l 'lcms2 shaderc moltenvk dovi' -p ios
-            install_dependencies -l 'lcms2 shaderc moltenvk dovi' -p tvos
+        if [[ $PLAT == all || $PLAT == apple || $PLAT == macos ]];then
             install_dependencies -l 'lcms2 shaderc moltenvk dovi' -p macos
-        elif [[ $PLAT == apple ]];then
-            install_dependencies -l 'lcms2 shaderc moltenvk dovi' -p ios
-            install_dependencies -l 'lcms2 shaderc moltenvk dovi' -p tvos
-            install_dependencies -l 'lcms2 shaderc moltenvk dovi' -p macos
-        else
-            install_dependencies -l 'lcms2 shaderc moltenvk dovi' -p $PLAT
         fi
     ;;
     *)

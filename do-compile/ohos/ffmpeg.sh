@@ -54,6 +54,9 @@ fi
 # Native AAC avoids a nonfree external encoder; OHCodec provides H.264 without x264.
 CFG_FLAGS="$CFG_FLAGS --enable-encoder=aac"
 
+# OpenHarmony Native SDK omits vulkan_beta.h required by FFmpeg Vulkan headers.
+CFG_FLAGS="$CFG_FLAGS --disable-vulkan"
+
 # HarmonyOS NEXT / OpenHarmony: use clang as linker driver via lld.
 EXTRA_LDFLAGS="-fuse-ld=lld"
 C_FLAGS="$C_FLAGS $MR_DEFAULT_CFLAGS"
