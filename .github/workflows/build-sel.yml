@@ -9,7 +9,7 @@ on:
         description: 'macos version'
         required: false
         type: choice
-        default: 'macos-26'
+        default: 'macos-15'
         options:
           - macos-15
           - macos-15-intel
@@ -32,7 +32,7 @@ on:
         description: 'choose a lib for compile'
         required: true
         type: choice
-        default: 'ffmpeg8'
+        default: 'ffmpeg6'
         options:
           - xml2
           - unibreak
