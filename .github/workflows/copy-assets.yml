@@ -1,5 +1,4 @@
-
-name: Copy Release Assets
+name: copy-assets
 
 on:
   workflow_dispatch:

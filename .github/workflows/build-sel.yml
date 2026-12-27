@@ -1,4 +1,4 @@
-# https://github.com/actions/runner-images
+name: build-sel
 
 on:
   # push:
@@ -11,8 +11,6 @@ on:
         type: choice
         default: 'macos-26'
         options:
-          - macos-13
-          - macos-14
           - macos-15
           - macos-15-intel
           - macos-26
@@ -26,50 +24,46 @@ on:
           - apple
           - android
           - ohos
-          - all
           - ios
           - tvos
           - macos
+          - all
       lib:
         description: 'choose a lib for compile'
         required: true
         type: choice
         default: 'ffmpeg8'
         options:
-          - test
-          - ffmpeg8
-          - ffmpeg8-bin
-          - ffmpeg7
-          - ffmpeg6
-          - ffmpeg5
-          - ffmpeg4
-          - ijkffmpeg
-          - fftutorial
+          - xml2
+          - unibreak
+          - fribidi
+          - freetype
+          - fontconfig
+          - harfbuzz
           - ass
-          - bluray
-          - dav1d
+          - yuv
+          - soundtouch
+          - opus
+          - openssl
+          - openssl3
           - dvdread
           - dvdnav
-          - harfbuzz
-          - fontconfig
-          - freetype
-          - fribidi
-          - lcms2
-          - placebo
-          - moltenvk
-          - openssl3
-          - openssl
-          - opus
-          - shaderc
-          - smb2
-          - soundtouch
+          - bluray
+          - dav1d
           - x264
           - x265
-          - unibreak
-          - yuv
-          - xml2
+          - smb2
           - webp
+          - lcms2
+          - shaderc
+          - moltenvk
           - dovi
+          - placebo
+          - ijkffmpeg
+          - ffmpeg6
+          - ffmpeg7
+          - ffmpeg8
+          - test
       draft:
         description: 'create a draft release with assets and notes; do not update published dependency tags'
         required: false
@@ -88,8 +82,6 @@ on:
           - false
   pull_request:
     branches: [master]
-
-name: build a lib
 
 jobs:
   build:

@@ -120,7 +120,7 @@ do_lipo_all() {
         echo '[*] make xcframework'
         do_make_xcframework
     else
-        echo "⚠️ skip make xcframework"
+        echo "[WARN] skip make xcframework"
     fi
     echo '----------------------'
     echo 

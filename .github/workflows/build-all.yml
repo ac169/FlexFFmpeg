@@ -1,3 +1,5 @@
+name: build-all
+
 on:
   # push:
   #   branches: [master]
@@ -79,8 +81,6 @@ on:
           - false
   pull_request:
     branches: [master]
-
-name: build all libs
 
 jobs:
   build:

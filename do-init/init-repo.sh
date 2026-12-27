@@ -61,7 +61,7 @@ function pull_common() {
             echo "force update origin to: $GIT_UPSTREAM"
         fi
         if [[ "$SKIP_PULL_BASE" == "1" ]]; then
-            echo "⚠️ skip pull $REPO_DIR because you set SKIP_PULL_BASE env."
+            echo "[WARN] skip pull $REPO_DIR because you set SKIP_PULL_BASE env."
         else
             echo "== pull $REPO_DIR base =="
             git fetch --all --tags

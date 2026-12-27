@@ -38,8 +38,8 @@ function do_compile_a_lib()
 
     ./any.sh
     if [[ $? -eq 0 ]];then
-        echo "🎉  Congrats"
-        echo "🚀  ${LIB_NAME} ${GIT_COMMIT} successfully $MR_CMD."
+        echo "[OK] Congrats"
+        echo "[SUCCESS] ${LIB_NAME} ${GIT_COMMIT} successfully $MR_CMD."
         echo
     fi
     echo "===================================="
