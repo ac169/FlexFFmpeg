@@ -22,3 +22,43 @@
 - **tvOS**: `arm64`, `arm64_simulator`, `x86_64_simulator`  **tvOS 12.0+**
 - **macOS**: `arm64`, `x86_64`  **macOS 10.14+**
 - **HarmonyOS**: `arm64`, `x86_64`  **HarmonyOS 5.0.0 (API 12)+**
+
+## Dependencies
+
+Below is the complete breakdown of **FFmpeg direct dependencies**, **platform-specific requirements**, and **transitive (indirect) dependencies** for sub-libraries.
+
+### 1. FFmpeg Direct Dependencies
+
+#### Core Cross-Platform Dependencies (All Platforms)
+* **IJKFFmpeg**: `openssl` (1.1.1w)
+* **FFmpeg 6**: `openssl3`, `opus`, `bluray`, `dav1d`, `dvdread`, `smb2`
+* **FFmpeg 7**: `openssl3`, `opus`, `bluray`, `dav1d`, `dvdnav`, `smb2`
+* **FFmpeg 8**: `openssl3`, `opus`, `bluray`, `dav1d`, `smb2`
+
+> **Note on Standalone & Optional Libraries**:
+> * **Player Rendering & Processing**: `ass`, `placebo`, and `yuv` are built as standalone libraries for player integration (e.g., **FlexPlayer**) rather than linked into FFmpeg.
+> * **GPL Video Encoders**: `x264` and `x265` are compiled as standalone libraries for optional encoding tasks and are **excluded from default FFmpeg builds** to preserve LGPL compatibility.
+
+
+#### Platform-Specific Add-ons for FFmpeg (6 / 7 / 8)
+* **Apple (iOS / tvOS / macOS)**: `webp` *(in addition to core dependencies)*
+* **Android & HarmonyOS**: `soundtouch` *(in addition to core dependencies)*
+
+> **Note on Rendering & Standalone Libraries**: `ass`, `placebo`, and `yuv` are standalone libraries built for player integration (e.g., **FlexPlayer**) rather than required by FFmpeg itself. `dav2d` (AV2 decoder) is optional and auto-enabled in FFmpeg 8 when present.
+
+---
+
+### 2. Transitive (Indirect) Dependencies
+
+When building or linking a higher-level library, its underlying dependencies must be built first:
+
+* **Font & Subtitle Stack (`ass`)**:
+  * **Harfbuzz**: `freetype`
+  * **Fontconfig** *(Android & HarmonyOS only)*: `xml2`, `freetype`
+  * **Ass (Apple)**: `harfbuzz`, `fribidi`, `unibreak`
+  * **Ass (Android & HarmonyOS)**: `harfbuzz`, `fribidi`, `unibreak`, `fontconfig`
+* **Disc Playback Stack**:
+  * **Bluray**: `xml2` *(and `udfread` if bundled)*
+  * **Dvdnav**: `dvdread`
+* **Video Rendering Stack (`placebo`, macOS only)**:
+  * **Placebo**: `shaderc`, `moltenvk`, `dovi`, `lcms2`
