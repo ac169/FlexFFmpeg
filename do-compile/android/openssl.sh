@@ -57,6 +57,10 @@ CFG_FLAGS="no-shared no-engine no-dynamic-engine no-static-engine \
         -U__ANDROID_API__ -D__ANDROID_API__=$MR_ANDROID_API \
         $os"
 
+if [[ "$GIT_REPO_VERSION" == 3.* || "$GIT_COMMIT" == openssl-3.* || "$MR_VENDOR_LIBS" == *openssl3* ]]; then
+    CFG_FLAGS="$CFG_FLAGS no-apps"
+fi
+
 if [[ "$MR_DEBUG" != "debug" ]]; then
     CFG_FLAGS="$CFG_FLAGS --release"
 fi
