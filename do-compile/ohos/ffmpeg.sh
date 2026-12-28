@@ -57,9 +57,6 @@ CFG_FLAGS="$CFG_FLAGS --enable-encoder=aac"
 # libwebp is only built for Apple targets; disable it here to prevent host leakage.
 CFG_FLAGS="$CFG_FLAGS --disable-libwebp"
 
-# OpenHarmony Native SDK omits vulkan_beta.h required by FFmpeg Vulkan headers.
-CFG_FLAGS="$CFG_FLAGS --disable-vulkan"
-
 # HarmonyOS NEXT / OpenHarmony: use clang as linker driver via lld.
 EXTRA_LDFLAGS="-fuse-ld=lld"
 C_FLAGS="$C_FLAGS $MR_DEFAULT_CFLAGS"
