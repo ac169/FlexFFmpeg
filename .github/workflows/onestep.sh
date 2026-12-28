@@ -32,12 +32,13 @@ fi
 
 export HOMEBREW_NO_AUTO_UPDATE=1
 export RELEASE_DATE=$(TZ=UTC-8 date +'%y%m%d%H%M%S')
+export COMMIT_HASH=$(git rev-parse --short HEAD)
 
 source ./configs/libs/${CONFIG_NAME}.sh
 export RELEASE_VERSION=$GIT_REPO_VERSION
 if [[ -n "$5" ]]; then
     export TAG="$5"
-    export TITLE="$5"
+    export TITLE=build-${COMMIT_HASH}
 else
     export TAG=${CONFIG_NAME}-${RELEASE_VERSION}-${RELEASE_DATE}
     export TITLE="${CONFIG_NAME}-${PLAT}-${RELEASE_VERSION}"
