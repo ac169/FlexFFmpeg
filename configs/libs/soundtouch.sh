@@ -36,7 +36,8 @@ export PATCH_DIR=../../patches/soundtouch
 if [[ "$GIT_SOUNDTOUCH_UPSTREAM" != "" ]] ;then
     export GIT_UPSTREAM="$GIT_SOUNDTOUCH_UPSTREAM"
 else
-    export GIT_UPSTREAM=https://codeberg.org/soundtouch/soundtouch.git
+    # export GIT_UPSTREAM=https://codeberg.org/soundtouch/soundtouch.git
+    export GIT_UPSTREAM=https://repo.or.cz/soundtouch.mirror.git
 fi
 
 # pre compiled
