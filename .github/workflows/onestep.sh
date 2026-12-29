@@ -197,6 +197,9 @@ function replace_tag()
     fi
     local key=$2
 
+    # Strip outdated per-platform tag overrides when updating the global default tag.
+    [[ "$key" == "PRE_COMPILE_TAG" ]] && sed -i "" '/^export PRE_COMPILE_TAG_/d' "$file"
+
     # check PRE_COMPILE_TAG_IOS
     if grep -q "$key" "$file"; then
         # replace PRE_COMPILE_TAG_IOS=new_tag
@@ -236,11 +239,8 @@ function upgrade()
             replace_tag $file PRE_COMPILE_TAG_OHOS
         ;;
         all)
-            replace_tag $file PRE_COMPILE_TAG_IOS
-            replace_tag $file PRE_COMPILE_TAG_MACOS
-            replace_tag $file PRE_COMPILE_TAG_TVOS
-            replace_tag $file PRE_COMPILE_TAG_ANDROID
-            replace_tag $file PRE_COMPILE_TAG_OHOS
+            # Use a single global PRE_COMPILE_TAG when all platforms are built together.
+            replace_tag $file PRE_COMPILE_TAG
         ;;
     esac
 

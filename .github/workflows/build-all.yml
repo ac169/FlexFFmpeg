@@ -131,7 +131,7 @@ jobs:
                     echo "compile $lib_name for $target_plat"
                     rm -rf build || git reset --hard || git pull origin
                     .github/workflows/install-dependencies.sh "$lib_name" "$target_plat"
-                    .github/workflows/onestep.sh "$lib_name" "$target_plat" "$Draft" "$Verbose" $BATCH_TAG
+                    .github/workflows/onestep.sh "$lib_name" "$target_plat" "$Draft" "$Verbose" "$BATCH_TAG"
                   done
                   return
                   ;;
@@ -182,7 +182,7 @@ jobs:
           echo "------compile $platform $lib_name------------------------------------"
           rm -rf build || git reset --hard || git pull origin
           .github/workflows/install-dependencies.sh $lib_name $platform  # 补全依赖安装步骤
-          .github/workflows/onestep.sh $lib_name $platform $Draft $Verbose $BATCH_TAG
+          .github/workflows/onestep.sh "$lib_name" "$platform" "$Draft" "$Verbose" "$BATCH_TAG"
         }
         
         libs=(
