@@ -43,7 +43,7 @@ Below is the complete breakdown of **FFmpeg direct dependencies**, **platform-sp
 #### Platform-Specific Add-ons for FFmpeg (6 / 7 / 8)
 * **Apple (iOS / tvOS / macOS)**: `webp` *(in addition to core dependencies)*
 * **Android & HarmonyOS**: `soundtouch`, `vkheaders` *(in addition to core dependencies)*
-  **`vkheaders`**: Required only for Android and HarmonyOS when `--enable-vulkan` is enabled and the host NDK/SDK ships with Vulkan headers older than `1.3.277` (e.g., Android NDK r25c or HarmonyOS 5.0.3 SDK).
+>>`vkheaders`: Required when `--enable-vulkan` is enabled and the host NDK/SDK ships with Vulkan headers older than `1.3.277` (e.g., Android NDK r25c or HarmonyOS 5.0.3 SDK).
 
 > **Note on Rendering & Standalone Libraries**: `ass`, `placebo`, and `yuv` are standalone libraries built for player integration (e.g., **FlexPlayer**) rather than required by FFmpeg itself. `dav2d` (AV2 decoder) is optional and auto-enabled in FFmpeg 8 when present.
 
