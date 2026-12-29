@@ -62,6 +62,12 @@ EXTRA_LDFLAGS="-fuse-ld=lld"
 C_FLAGS="$C_FLAGS $MR_DEFAULT_CFLAGS"
 LDFLAGS="$C_FLAGS $EXTRA_LDFLAGS"
 
+# Prioritizes custom Vulkan headers over older NDK/SDK.
+VK_INC_DIR="$(pkg-config --variable=includedir vulkan 2>/dev/null || true)"
+if [[ -n "$VK_INC_DIR" && -d "$VK_INC_DIR/vulkan" ]]; then
+  C_FLAGS="-I$VK_INC_DIR $C_FLAGS"
+fi
+
 
 echo "----------------------"
 echo "[*] configure"

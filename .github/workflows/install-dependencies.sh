@@ -44,7 +44,7 @@ case $LIB_NAME in
             *) platforms=("$PLAT") ;;
         esac
         for platform in "${platforms[@]}"; do
-            install_dependencies -l 'ffmpeg8' -p "$platform"
+            install_dependencies -l 'ffmpeg6' -p "$platform"
         done
     ;;
     ass)
@@ -76,8 +76,8 @@ case $LIB_NAME in
             install_dependencies -l 'openssl3 opus bluray dav1d smb2 webp' -p ios
             install_dependencies -l 'openssl3 opus bluray dav1d smb2 webp' -p tvos
             install_dependencies -l 'openssl3 opus bluray dav1d smb2 webp' -p macos
-            install_dependencies -l 'openssl3 opus bluray dav1d smb2 soundtouch' -p android
-            install_dependencies -l 'openssl3 opus bluray dav1d smb2 soundtouch' -p ohos
+            install_dependencies -l 'openssl3 opus bluray dav1d smb2 soundtouch vkheaders' -p android
+            install_dependencies -l 'openssl3 opus bluray dav1d smb2 soundtouch vkheaders' -p ohos
         elif [[ $PLAT == apple ]];then
             install_dependencies -l 'openssl3 opus bluray dav1d smb2 webp' -p ios
             install_dependencies -l 'openssl3 opus bluray dav1d smb2 webp' -p tvos
@@ -85,7 +85,7 @@ case $LIB_NAME in
         else
             install_dependencies -l 'openssl3 opus bluray dav1d smb2' -p $PLAT
             if [[ $PLAT == android || $PLAT == ohos ]];then
-                install_dependencies -l 'soundtouch' -p $PLAT
+                install_dependencies -l 'soundtouch vkheaders' -p $PLAT
             else
                 install_dependencies -l 'webp' -p $PLAT
             fi
@@ -96,8 +96,8 @@ case $LIB_NAME in
             install_dependencies -l 'openssl3 opus bluray dav1d dvdnav smb2 webp' -p ios
             install_dependencies -l 'openssl3 opus bluray dav1d dvdnav smb2 webp' -p tvos
             install_dependencies -l 'openssl3 opus bluray dav1d dvdnav smb2 webp' -p macos
-            install_dependencies -l 'openssl3 opus bluray dav1d dvdnav smb2 soundtouch' -p android
-            install_dependencies -l 'openssl3 opus bluray dav1d dvdnav smb2 soundtouch' -p ohos
+            install_dependencies -l 'openssl3 opus bluray dav1d dvdnav smb2 soundtouch vkheaders' -p android
+            install_dependencies -l 'openssl3 opus bluray dav1d dvdnav smb2 soundtouch vkheaders' -p ohos
         elif [[ $PLAT == apple ]];then
             install_dependencies -l 'openssl3 opus bluray dav1d dvdnav smb2 webp' -p ios
             install_dependencies -l 'openssl3 opus bluray dav1d dvdnav smb2 webp' -p tvos
@@ -105,7 +105,7 @@ case $LIB_NAME in
         else
             install_dependencies -l 'openssl3 opus bluray dav1d dvdnav smb2' -p $PLAT
             if [[ $PLAT == android || $PLAT == ohos ]];then
-                install_dependencies -l 'soundtouch' -p $PLAT
+                install_dependencies -l 'soundtouch vkheaders' -p $PLAT
             else
                 install_dependencies -l 'webp' -p $PLAT
             fi
@@ -116,8 +116,8 @@ case $LIB_NAME in
             install_dependencies -l 'openssl3 opus bluray dav1d dvdread smb2' -p ios
             install_dependencies -l 'openssl3 opus bluray dav1d dvdread smb2' -p tvos
             install_dependencies -l 'openssl3 opus bluray dav1d dvdread smb2' -p macos
-            install_dependencies -l 'openssl3 opus bluray dav1d dvdread smb2 soundtouch' -p android
-            install_dependencies -l 'openssl3 opus bluray dav1d dvdread smb2 soundtouch' -p ohos
+            install_dependencies -l 'openssl3 opus bluray dav1d dvdread smb2 soundtouch vkheaders' -p android
+            install_dependencies -l 'openssl3 opus bluray dav1d dvdread smb2 soundtouch vkheaders' -p ohos
         elif [[ $PLAT == apple ]];then
             install_dependencies -l 'openssl3 opus bluray dav1d dvdread smb2' -p ios
             install_dependencies -l 'openssl3 opus bluray dav1d dvdread smb2' -p tvos
@@ -127,7 +127,7 @@ case $LIB_NAME in
         fi
 
         if [[ $PLAT == android || $PLAT == ohos ]];then
-            install_dependencies -l 'soundtouch' -p $PLAT
+            install_dependencies -l 'soundtouch vkheaders' -p $PLAT
         fi
     ;;
     ijkffmpeg)

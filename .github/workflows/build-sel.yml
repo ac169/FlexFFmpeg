@@ -60,6 +60,7 @@ on:
           - dovi
           - placebo
           - ijkffmpeg
+          - vkheaders
           - ffmpeg6
           - ffmpeg7
           - ffmpeg8

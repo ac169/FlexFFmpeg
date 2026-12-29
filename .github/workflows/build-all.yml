@@ -60,6 +60,7 @@ on:
           - dovi
           - placebo
           - ijkffmpeg
+          - vkheaders
           - ffmpeg6
           - ffmpeg7
           - ffmpeg8
@@ -121,9 +122,9 @@ jobs:
           local lib_name=$1
           local platform=$Platform
 
-          # fontconfig soundtouch 仅仅 android ohos 平台需要
+          # fontconfig soundtouch vkheaders 仅仅 android ohos 平台需要
           case "$lib_name" in
-            fontconfig|soundtouch)
+            fontconfig|soundtouch|vkheaders)
               case "$platform" in
                 all)
                   for target_plat in android ohos; do
@@ -211,6 +212,7 @@ jobs:
           "dovi"
           "placebo"
           "ijkffmpeg"
+          "vkheaders"
           "ffmpeg6"
           "ffmpeg7"
           "ffmpeg8"

@@ -47,6 +47,13 @@ LDFLAGS="$C_FLAGS $EXTRA_LDFLAGS"
 # libwebp is only built for Apple targets; disable it here to prevent host leakage.
 CFG_FLAGS="$CFG_FLAGS --disable-libwebp"
 
+# Prioritizes custom Vulkan headers over older NDK/SDK.
+VK_INC_DIR="$(pkg-config --variable=includedir vulkan 2>/dev/null || true)"
+if [[ -n "$VK_INC_DIR" && -d "$VK_INC_DIR/vulkan" ]]; then
+  C_FLAGS="-I$VK_INC_DIR $C_FLAGS"
+fi
+
+
 echo "----------------------"
 echo "[*] configure"
 
