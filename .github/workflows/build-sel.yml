@@ -88,6 +88,8 @@ jobs:
   build:
     name: compile ${{ inputs.lib }} for ${{ inputs.platform }} then deploy
     runs-on: ${{ inputs.os }}
+    permissions:
+      contents: write
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -115,6 +117,78 @@ jobs:
     - name: Install dependencies
       run: .github/workflows/install-dependencies.sh ${{ inputs.lib }} ${{ inputs.platform }}
     - name: One Step
-      run: .github/workflows/onestep.sh ${{ inputs.lib }} ${{ inputs.platform }} ${{ inputs.draft }} ${{ inputs.verbose }}
+      shell: bash
+      run: |
+        Platform="${{ inputs.platform }}"
+        Draft="${{ inputs.draft }}"
+        Verbose="${{ inputs.verbose }}"
+
+        compile_lib() {
+          local lib_name="$1"
+          local platform="$Platform"
+
+          # fontconfig soundtouch vkheaders 仅仅 android ohos 平台需要
+          case "$lib_name" in
+            fontconfig|soundtouch|vkheaders)
+              case "$platform" in
+                all)
+                  for target_plat in android ohos; do
+                    echo "compile $lib_name for $target_plat"
+                    .github/workflows/install-dependencies.sh "$lib_name" "$target_plat"
+                    .github/workflows/onestep.sh "$lib_name" "$target_plat" "$Draft" "$Verbose"
+                  done
+                  return
+                  ;;
+                android|ohos)
+                  ;;
+                *)
+                  echo "Skip $lib_name for $platform"
+                  return
+                  ;;
+              esac
+              ;;
+          esac
+
+          # webp 支持全 Apple 平台 (iOS / tvOS / macOS)
+          case "$lib_name" in
+            webp)
+              case "$platform" in
+                android|ohos)
+                  echo "Skip $lib_name for $platform"
+                  return
+                  ;;
+                all)
+                  echo "Skip $lib_name for android and ohos, build apple only"
+                  platform='apple'
+                  ;;
+              esac
+              ;;
+          esac
+
+          # placebo 及其渲染依赖链仅支持 macOS
+          case "$lib_name" in
+            lcms2|shaderc|moltenvk|dovi|placebo)
+              case "$platform" in
+                macos)
+                  ;;
+                all|apple)
+                  echo "Skip $lib_name for non-macos platforms, build macos only"
+                  platform='macos'
+                  ;;
+                *)
+                  echo "Skip $lib_name for $platform"
+                  return
+                  ;;
+              esac
+              ;;
+          esac
+
+          echo "------compile $platform $lib_name------------------------------------"
+
+          .github/workflows/install-dependencies.sh "$lib_name" "$platform"
+          .github/workflows/onestep.sh "$lib_name" "$platform" "$Draft" "$Verbose"
+        }
+
+        compile_lib "${{ inputs.lib }}"
       env:
         ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
