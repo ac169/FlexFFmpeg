@@ -1,4 +1,4 @@
-name: build-sel
+name: Build Lib
 
 on:
   # push:
@@ -114,8 +114,6 @@ jobs:
       uses: taiki-e/install-action@v2
       with:
         tool: cargo-c
-    - name: Install dependencies
-      run: .github/workflows/install-dependencies.sh ${{ inputs.lib }} ${{ inputs.platform }}
     - name: One Step
       shell: bash
       run: |
