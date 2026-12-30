@@ -35,7 +35,7 @@ export GIT_REPO_VERSION=1.6.1
 if [[ "$GIT_OPUS_UPSTREAM" != "" ]] ;then
     export GIT_UPSTREAM="$GIT_OPUS_UPSTREAM"
 else
-    export GIT_UPSTREAM=https://gitlab.xiph.org/xiph/opus.git
+    export GIT_UPSTREAM=https://github.com/xiph/opus.git
 fi
 
 # pre compiled
