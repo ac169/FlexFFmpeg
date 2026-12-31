@@ -1,10 +1,10 @@
-From 7ff0d4ac7726a91ea3659dae6cea56c154a1172d Mon Sep 17 00:00:00 2001
-From: qianlongxu <qianlongxu@gmail.com>
-Date: Tue, 12 May 2026 10:06:39 +0800
+From de4b1797860a377041b3f33fe8f69c7ec1d67023 Mon Sep 17 00:00:00 2001
+From: dev <dev@acbot.com>
+Date: Thu, 31 Dec 2026 22:07:44 +0800
 Subject: [PATCH] add webp demuxer and libwebp decoder
 
 ---
- configure                |   7 +-
+ configure                |  10 +-
  libavcodec/Makefile      |   1 +
  libavcodec/allcodecs.c   |   1 +
  libavcodec/codec_desc.c  |   9 +
@@ -13,34 +13,35 @@ Subject: [PATCH] add webp demuxer and libwebp decoder
  libavformat/Makefile     |   1 +
  libavformat/allformats.c |   1 +
  libavformat/webpdec.c    | 296 ++++++++++++++++++++++++++++++
- 9 files changed, 692 insertions(+), 1 deletion(-)
+ 9 files changed, 695 insertions(+), 1 deletion(-)
  create mode 100644 libavcodec/libwebpdec.c
  create mode 100644 libavformat/webpdec.c
 
 diff --git a/configure b/configure
-index 0a4e28a..54493ff 100755
+index 0a4e28a..1d03930 100755
 --- a/configure
 +++ b/configure
-@@ -3584,6 +3584,8 @@ libvpx_vp9_encoder_deps="libvpx"
+@@ -3583,6 +3583,8 @@ libvpx_vp9_decoder_deps="libvpx"
+ libvpx_vp9_encoder_deps="libvpx"
  libvvenc_encoder_deps="libvvenc"
  libwebp_encoder_deps="libwebp"
- libwebp_anim_encoder_deps="libwebp"
 +libwebp_decoder_deps="libwebp"
 +webp_demuxer_deps="libwebpdemux"
+ libwebp_anim_encoder_deps="libwebp"
  libx262_encoder_deps="libx262"
  libx264_encoder_deps="libx264"
- libx264_encoder_select="atsc_a53 golomb"
- @@ -7065,7 +7065,12 @@ enabled libvpx            && {
+@@ -7065,7 +7067,13 @@ enabled libvpx            && {
  enabled libvvenc          && require_pkg_config libvvenc "libvvenc >= 1.6.1" "vvenc/vvenc.h" vvenc_get_version
  enabled libwebp           && {
      enabled libwebp_encoder      && require_pkg_config libwebp "libwebp >= 0.2.0" webp/encode.h WebPGetEncoderVersion
 -    enabled libwebp_anim_encoder && check_pkg_config libwebp_anim_encoder "libwebpmux >= 0.4.0" webp/mux.h WebPAnimEncoderOptionsInit; }
++    enabled libwebp_decoder      && require_pkg_config libwebp "libwebp >= 0.2.0" webp/decode.h WebPGetDecoderVersion
 +    enabled libwebp_anim_encoder && check_pkg_config libwebp_anim_encoder "libwebpmux >= 0.4.0" webp/mux.h WebPAnimEncoderOptionsInit
 +    check_pkg_config libwebpdemux "libwebpdemux >= 1.0.0" webp/demux.h WebPDemux
 +    if enabled libwebpdemux; then
 +        enable webp_demuxer
 +        enable libwebp_decoder
-     fi }
++    fi }
  enabled libx264           && require_pkg_config libx264 x264 "stdint.h x264.h" x264_encoder_encode &&
                               require_cpp_condition libx264 x264.h "X264_BUILD >= 155" && {
                               [ "$toolchain" != "msvc" ] ||
@@ -102,7 +103,7 @@ index a95f400..aff41f6 100644
       * Null encoder/decoder discard all input and never return any output.
 diff --git a/libavcodec/libwebpdec.c b/libavcodec/libwebpdec.c
 new file mode 100644
-index 0000000..17b69d0
+index 0000000..7694a67
 --- /dev/null
 +++ b/libavcodec/libwebpdec.c
 @@ -0,0 +1,376 @@
@@ -508,7 +509,7 @@ index 9d7a98a..0a778a9 100644
  extern const FFInputFormat  ff_image_xpm_pipe_demuxer;
 diff --git a/libavformat/webpdec.c b/libavformat/webpdec.c
 new file mode 100644
-index 0000000..df4a3af
+index 0000000..f1a9815
 --- /dev/null
 +++ b/libavformat/webpdec.c
 @@ -0,0 +1,296 @@
@@ -618,7 +619,7 @@ index 0000000..df4a3af
 +    // 获取画布尺寸
 +    int canvas_width = WebPDemuxGetI(wp->demuxer, WEBP_FF_CANVAS_WIDTH);
 +    int canvas_height = WebPDemuxGetI(wp->demuxer, WEBP_FF_CANVAS_HEIGHT);
-+    
++
 +    // int loop_count = WebPDemuxGetI(wp->demuxer, WEBP_FF_LOOP_COUNT);
 +    // uint32_t flags = WebPDemuxGetI(wp->demuxer, WEBP_FF_FORMAT_FLAGS);
 +
@@ -809,5 +810,5 @@ index 0000000..df4a3af
 +    .p.priv_class     = &webp_demuxer_class,
 +};
 -- 
-2.50.1 (Apple Git-155)
+2.39.3 (Apple Git-145)
 

@@ -267,12 +267,23 @@ fi
 echo "----------------------"
 
 result=$(gt_or_equal "$GIT_REPO_VERSION" "6")
-if [[ $result && $MR_PLAT != 'android' ]]; then
+if [[ $result ]]; then
     enable_webp=
     pkg-config --libs libwebp --silence-errors >/dev/null && enable_webp=1
     if [[ $enable_webp ]];then
         echo "[V] --enable-libwebp --enable-decoder=webp : $(pkg-config --modversion libwebp)"
         THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --enable-libwebp --enable-demuxer=webp --enable-decoder=libwebp"
+        if [[ "$MR_PLAT" == "android" ]]; then
+            cpu_c=$(find "${MR_SYS_ROOT%/toolchains/*}" -name "cpu-features.c" 2>/dev/null | head -n 1)
+            cc_bin="${MR_CC:-$CC}"
+            if [[ -f "$cpu_c" && -n "$cc_bin" ]]; then
+                "$cc_bin" --target="$MR_TRIPLE" --sysroot="$MR_SYS_ROOT" $MR_DEFAULT_CFLAGS -I"$(dirname "$cpu_c")" -c "$cpu_c" -o "$MR_BUILD_SOURCE/cpu-features.o"
+                THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --extra-libs=$MR_BUILD_SOURCE/cpu-features.o"
+                echo "[V] add android cpu-features.o"
+            else
+                echo "[X] skip android cpu-features (cpu_c=$cpu_c, cc=$cc_bin)"
+            fi
+        fi
     else
         echo "[X] --disable-libwebp --disable-decoder=libwebp"
         THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --disable-libwebp --disable-demuxer=webp --disable-decoder=libwebp"

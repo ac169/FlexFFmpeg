@@ -1,10 +1,10 @@
-From 2ca732722b9799c24fd1589ab960f18b1c8108fd Mon Sep 17 00:00:00 2001
-From: qianlongxu <qianlongxu@gmail.com>
-Date: Fri, 8 May 2026 19:02:39 +0800
-Subject: add webp demuxer and libwebp decoder
+From e2c4d4e765bf2bdd9e8844fb11a5a29ba33c49a1 Mon Sep 17 00:00:00 2001
+From: dev <dev@acbot.com>
+Date: Thu, 31 Dec 2026 22:32:29 +0800
+Subject: [PATCH] add webp demuxer and libwebp decoder
 
 ---
- configure                |   7 +-
+ configure                |  10 +-
  libavcodec/Makefile      |   1 +
  libavcodec/allcodecs.c   |   1 +
  libavcodec/codec_desc.c  |   9 +
@@ -13,34 +13,35 @@ Subject: add webp demuxer and libwebp decoder
  libavformat/Makefile     |   1 +
  libavformat/allformats.c |   1 +
  libavformat/webpdec.c    | 296 ++++++++++++++++++++++++++++++
- 9 files changed, 692 insertions(+), 1 deletion(-)
+ 9 files changed, 695 insertions(+), 1 deletion(-)
  create mode 100644 libavcodec/libwebpdec.c
  create mode 100644 libavformat/webpdec.c
 
 diff --git a/configure b/configure
-index 9761c84..0ecc99c 100755
+index 9761c84..3114dbd 100755
 --- a/configure
 +++ b/configure
-@@ -3828,6 +3828,8 @@ libvpx_vp9_encoder_deps="libvpx"
+@@ -3829,6 +3829,8 @@ libvpx_vp9_decoder_deps="libvpx"
+ libvpx_vp9_encoder_deps="libvpx"
  libvvenc_encoder_deps="libvvenc"
  libwebp_encoder_deps="libwebp"
- libwebp_anim_encoder_deps="libwebp"
 +libwebp_decoder_deps="libwebp"
 +webp_demuxer_deps="libwebpdemux"
+ libwebp_anim_encoder_deps="libwebp"
  libx262_encoder_deps="libx262"
  libx264_encoder_deps="libx264"
- libx264_encoder_select="atsc_a53 golomb"
- @@ -7427,7 +7427,12 @@ enabled libvpx            && {
+@@ -7427,7 +7429,13 @@ enabled libvpx            && {
  enabled libvvenc          && require_pkg_config libvvenc "libvvenc >= 1.6.1" "vvenc/vvenc.h" vvenc_get_version
  enabled libwebp           && {
      enabled libwebp_encoder      && require_pkg_config libwebp "libwebp >= 0.2.0" webp/encode.h WebPGetEncoderVersion
 -    enabled libwebp_anim_encoder && check_pkg_config libwebp_anim_encoder "libwebpmux >= 0.4.0" webp/mux.h WebPAnimEncoderOptionsInit; }
++    enabled libwebp_decoder      && require_pkg_config libwebp "libwebp >= 0.2.0" webp/decode.h WebPGetDecoderVersion
 +    enabled libwebp_anim_encoder && check_pkg_config libwebp_anim_encoder "libwebpmux >= 0.4.0" webp/mux.h WebPAnimEncoderOptionsInit
 +    check_pkg_config libwebpdemux "libwebpdemux >= 1.0.0" webp/demux.h WebPDemux
 +    if enabled libwebpdemux; then
 +        enable webp_demuxer
 +        enable libwebp_decoder
-     fi }
++    fi }
  enabled libx264           && require_pkg_config libx264 x264 "stdint.h x264.h" x264_encoder_encode &&
                               require_cpp_condition libx264 x264.h "X264_BUILD >= 155" && {
                               [ "$toolchain" != "msvc" ] ||
@@ -102,7 +103,7 @@ index 43f7549..31bb7a6 100644
       * Dummy null audio codec, useful mainly for development and debugging.
 diff --git a/libavcodec/libwebpdec.c b/libavcodec/libwebpdec.c
 new file mode 100644
-index 0000000..17b69d0
+index 0000000..7694a67
 --- /dev/null
 +++ b/libavcodec/libwebpdec.c
 @@ -0,0 +1,376 @@
@@ -508,7 +509,7 @@ index 1a05db9..f69c550 100644
  extern const FFInputFormat  ff_image_xpm_pipe_demuxer;
 diff --git a/libavformat/webpdec.c b/libavformat/webpdec.c
 new file mode 100644
-index 0000000..078ac99
+index 0000000..f1a9815
 --- /dev/null
 +++ b/libavformat/webpdec.c
 @@ -0,0 +1,296 @@
@@ -809,5 +810,5 @@ index 0000000..078ac99
 +    .p.priv_class     = &webp_demuxer_class,
 +};
 -- 
-2.50.1 (Apple Git-155)
+2.39.3 (Apple Git-145)
 

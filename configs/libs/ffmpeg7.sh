@@ -23,7 +23,7 @@ export LIPO_LIBS="libavcodec libavformat libavutil libswscale libswresample liba
 export LIB_DEPENDS_BIN="nasm pkg-config"
 export GIT_LOCAL_REPO=extra/ffmpeg
 export REPO_DIR=ffmpeg7
-export PATCH_DIR=../../patches/ffmpeg-n7.1.1
+export PATCH_DIR=../../patches/ffmpeg-n7.1.3
 
 # you can export GIT_FFMPEG_UPSTREAM=git@xx:yy/FFmpeg.git use your mirror
 if [[ "$GIT_FFMPEG_UPSTREAM" != "" ]] ;then
@@ -32,7 +32,7 @@ else
     export GIT_UPSTREAM=https://github.com/FFmpeg/FFmpeg.git
 fi
 
-export GIT_COMMIT=n7.1.3 #origin/release/5.1
+export GIT_COMMIT=n7.1.3
 export GIT_REPO_VERSION=7.1.3
 
 # pre compiled
