@@ -87,8 +87,11 @@ FFMPEG_LDFLAGS="$FFMPEG_CFLAGS"
 pkg-config --libs openssl --silence-errors >/dev/null && enable_openssl=1
 
 if [[ $enable_openssl ]];then
-    echo "[V] --enable-openssl : $(pkg-config --modversion openssl)"
-    FFMPEG_CFG_FLAGS="$FFMPEG_CFG_FLAGS --enable-nonfree --enable-openssl"
+    ssl_ver=$(pkg-config --modversion openssl)
+    if [[ "$ssl_ver" == 3.* ]]; then
+        echo "[V] --enable-openssl : $ssl_ver"
+        FFMPEG_CFG_FLAGS="$FFMPEG_CFG_FLAGS --enable-openssl --enable-version3"
+    fi
 else
     echo "[X] --disable-openssl"
 fi

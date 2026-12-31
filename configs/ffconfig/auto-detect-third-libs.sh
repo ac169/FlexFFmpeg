@@ -230,10 +230,10 @@ fi
 pkg-config --libs openssl --silence-errors >/dev/null && enable_openssl=1
 
 if [[ $enable_openssl ]];then
-    echo "[V] --enable-openssl : $(pkg-config --modversion openssl)"
-    THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --enable-openssl"
-    if [[ $is_gpl -eq 1 ]]; then
-        THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --enable-nonfree"
+    ssl_ver=$(pkg-config --modversion openssl)
+    if [[ "$ssl_ver" == 3.* ]]; then
+        echo "[V] --enable-openssl : $ssl_ver"
+        THIRD_CFG_FLAGS="$THIRD_CFG_FLAGS --enable-openssl --enable-version3"
     fi
 else
     echo "[X] --disable-openssl"
@@ -266,7 +266,7 @@ fi
 
 echo "----------------------"
 
-result=$(gt_or_equal "$GIT_REPO_VERSION" "7")
+result=$(gt_or_equal "$GIT_REPO_VERSION" "6")
 if [[ $result && $MR_PLAT != 'android' ]]; then
     enable_webp=
     pkg-config --libs libwebp --silence-errors >/dev/null && enable_webp=1

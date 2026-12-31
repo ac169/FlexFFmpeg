@@ -30,14 +30,12 @@ Below is the complete breakdown of **FFmpeg direct dependencies**, **platform-sp
 ### 1. FFmpeg Direct Dependencies
 
 #### Core Cross-Platform Dependencies (All Platforms)
-* **IJKFFmpeg**: `openssl` (1.1.1w)
-* **FFmpeg 6**: `openssl3`, `opus`, `bluray`, `dav1d`, `dvdread`, `smb2`
-* **FFmpeg 7**: `openssl3`, `opus`, `bluray`, `dav1d`, `dvdnav`, `smb2`
-* **FFmpeg 8**: `openssl3`, `opus`, `bluray`, `dav1d`, `smb2`
+* **IJKFFmpeg**: `openssl3`
+* **FFmpeg 6/7/8**: `openssl3`, `opus`, `bluray`, `dav1d`, `smb2`, `webp`
 
 > **Note on Standalone & Optional Libraries**:
 > * **Player Rendering & Processing**: `ass`, `placebo`, and `yuv` are built as standalone libraries for player integration (e.g., **FlexPlayer**) rather than linked into FFmpeg.
-> * **GPL Video Encoders**: `x264` and `x265` are compiled as standalone libraries for optional encoding tasks and are **excluded from default FFmpeg builds** to preserve LGPL compatibility.
+> * **GPL Libraries**: `x264`, `x265`, `dvdread`, and `dvdnav` are compiled and packaged as standalone libraries for optional encoding or disc playback tasks, and are excluded from default FFmpeg builds to preserve LGPL compatibility. Additionally, `uavs3d` (BSD-licensed) is also built as a standalone package, but is excluded from default FFmpeg builds by author choice to reduce binary size due to low everyday usage.
 
 
 #### Platform-Specific Add-ons for FFmpeg (6 / 7 / 8)
