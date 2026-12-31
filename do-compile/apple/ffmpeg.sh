@@ -30,6 +30,17 @@ trap 'error_handler' ERR
 THIS_DIR=$(DIRNAME=$(dirname "$0"); cd "$DIRNAME"; pwd)
 cd "$THIS_DIR"
 
+if [[ ! -d $MR_BUILD_SOURCE ]]; then
+    echo ""
+    echo "!! ERROR"
+    echo "!! Can not find lib source: $MR_BUILD_SOURCE"
+    echo "!! Run 'init-*.sh' first"
+    echo ""
+    exit 1
+fi
+
+cd $MR_BUILD_SOURCE
+
 # ffmpeg config options
 if [[ "$ENABLE_BIN" == "1" ]]; then
     source $MR_SHELL_CONFIGS_DIR/ffconfig/module-program.sh
@@ -87,16 +98,6 @@ fi
 echo "----------------------"
 echo "[*] configure"
 
-if [[ ! -d $MR_BUILD_SOURCE ]]; then
-    echo ""
-    echo "!! ERROR"
-    echo "!! Can not find lib source: $MR_BUILD_SOURCE"
-    echo "!! Run 'init-*.sh' first"
-    echo ""
-    exit 1
-fi
-
-cd $MR_BUILD_SOURCE
 if [[ -f "./config.h" ]]; then
     echo 'reuse configure'
 else

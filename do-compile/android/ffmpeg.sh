@@ -30,6 +30,17 @@ trap 'error_handler' ERR
 THIS_DIR=$(DIRNAME=$(dirname "$0"); cd "$DIRNAME"; pwd)
 cd "$THIS_DIR"
 
+if [[ ! -d $MR_BUILD_SOURCE ]]; then
+    echo ""
+    echo "!! ERROR"
+    echo "!! Can not find lib source: $MR_BUILD_SOURCE"
+    echo "!! Run 'init-*.sh' first"
+    echo ""
+    exit 1
+fi
+
+cd $MR_BUILD_SOURCE
+
 # ffmpeg config options
 source $MR_SHELL_CONFIGS_DIR/ffconfig/module-full.sh
 source $MR_SHELL_CONFIGS_DIR/ffconfig/auto-detect-third-libs.sh
@@ -44,9 +55,6 @@ EXTRA_LDFLAGS="-Wl,-z,max-page-size=16384"
 C_FLAGS="$C_FLAGS $MR_DEFAULT_CFLAGS"
 LDFLAGS="$C_FLAGS $EXTRA_LDFLAGS"
 
-# libwebp is only built for Apple targets; disable it here to prevent host leakage.
-CFG_FLAGS="$CFG_FLAGS --disable-libwebp"
-
 # Prioritizes custom Vulkan headers over older NDK/SDK.
 VK_INC_DIR="$(pkg-config --variable=includedir vulkan 2>/dev/null || true)"
 if [[ -n "$VK_INC_DIR" && -d "$VK_INC_DIR/vulkan" ]]; then
@@ -56,17 +64,6 @@ fi
 
 echo "----------------------"
 echo "[*] configure"
-
-if [[ ! -d $MR_BUILD_SOURCE ]]; then
-    echo ""
-    echo "!! ERROR"
-    echo "!! Can not find lib source: $MR_BUILD_SOURCE"
-    echo "!! Run 'init-*.sh' first"
-    echo ""
-    exit 1
-fi
-
-cd $MR_BUILD_SOURCE
 
 if [[ -f "./config.h" ]]; then
     echo 'reuse configure'
